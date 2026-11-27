@@ -187,6 +187,78 @@ function ajustarAlturaCabecalho() {
 }
 
 
+//ATIVIDADE 3 
+
+function adicionarAoCarrinho(produto) {
+
+    // 1. Seleciona o carrinho
+    const carrinho = document.querySelector("#itensCarrinho");
+
+    // 2. Cria o card principal
+    const item = document.createElement("div");
+    item.classList.add("itemCarrinho");
+
+    // 3. Cria a imagem
+    const imagem = document.createElement("img");
+    imagem.classList.add("imgCarrinho");
+    imagem.src = produto.imagem;
+    imagem.alt = produto.nome;
+
+    // 4. Cria o bloco de informações
+    const info = document.createElement("div");
+    info.classList.add("infoCarrinho");
+
+    info.innerHTML = `
+        <h3 class="nomeCarrinho">${produto.nome}</h3>
+
+        <p class="precoCarrinho">
+            R$ ${produto.preco.toFixed(2)} cada
+        </p>
+
+        <div class="quantidadeCarrinho">
+            <button class="btnQuantidade">-</button>
+            <span class="numeroQuantidade">${produto.quantidade}</span>
+            <button class="btnQuantidade">+</button>
+        </div>
+    `;
+
+    // 5. Cria o bloco de ações
+    const acoes = document.createElement("div");
+    acoes.classList.add("acoesCarrinho");
+
+    const total = produto.preco * produto.quantidade;
+
+    acoes.innerHTML = `
+        <strong class="subtotalCarrinho">
+            R$ ${total.toFixed(2)}
+        </strong>
+
+        <button class="btnRemover">Remover</button>
+    `;
+
+    // 6. Organiza os elementos
+    item.appendChild(imagem);
+    item.appendChild(info);
+    item.appendChild(acoes);
+
+    // 7. Adiciona o card ao carrinho
+    carrinho.appendChild(item);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // =========================================================
 // 4. INÍCIO – monta o cardápio quando a página abre
 // =========================================================
