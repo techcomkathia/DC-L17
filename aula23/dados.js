@@ -280,8 +280,10 @@ let produtos = [
 // atividade 1  - Para o array de produtos mostre no console as informações no seguinte formato: Nome Produto - R$ preço - Quantidade Disponível : qtd - Avaliação : nota
 
 
-// Atividade 2 - Na black fraude do cleitinho foi padronizado um desconto por categoria. Então crie um array de "promoções" para exibir no site apenas nesse período de promoções. Os descontos serão:
+// Atividade 2 - Na black fraude do Cleitinho foi padronizado um desconto por categoria. Então crie um array de "promoções" para exibir no site apenas nesse período de promoções. Os descontos serão:
 //papelaria : 35 off
 //móveis : 20 off
 //livros : 50 off
 //eletrônicos: 25 off
+
+// Atividade 3 - O Cleitinho quer criar departamentos mais organizados dentro site, pra isso você precisa categorizar os produtos em arrays separados. Crie uma função que receba o array original (com todos os produtos de todas as categorias) e um nome de categoria. Essa função deverá retornar o array filtrado, com apenas os produtos da categoria recebida como parâmetro.
