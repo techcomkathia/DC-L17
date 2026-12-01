@@ -278,3 +278,10 @@ let produtos = [
 
 
 // atividade 1  - Para o array de produtos mostre no console as informações no seguinte formato: Nome Produto - R$ preço - Quantidade Disponível : qtd - Avaliação : nota
+
+
+// Atividade 2 - Na black fraude do cleitinho foi padronizado um desconto por categoria. Então crie um array de "promoções" para exibir no site apenas nesse período de promoções. Os descontos serão:
+//papelaria : 35 off
+//móveis : 20 off
+//livros : 50 off
+//eletrônicos: 25 off
