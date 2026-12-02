@@ -5,3 +5,14 @@ produtos.forEach((item)=>{
     console.log(`Nome ${item.nome} - R$ ${item.preco} - Quantidade Disponível : ${item.quantidade} - Avaliação : ${item.notas}`)
     console.log('---------------------------')
 })
+
+//Atividade 4 
+//Faça uma evolução da visualização dos dados da atividade 1. Cada produto vai ser mostrado no seguinte formato dentro da div #atividade1 no arquivo index
+/*
+div
+    h1 Nome
+    h2 preco
+    h2 quantidade
+    h3 avaliacao
+div
+*/
