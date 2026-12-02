@@ -9,10 +9,10 @@ produtos.forEach((item)=>{
 //Atividade 4 
 //Faça uma evolução da visualização dos dados da atividade 1. Cada produto vai ser mostrado no seguinte formato dentro da div #atividade1 no arquivo index
 /*
-div
-    h1 Nome
-    h2 preco
-    h2 quantidade
-    h3 avaliacao
-div
+<div id='nomeProduto'>
+    <h1>Nome Produto</h1>
+    <h2>Preço</h2>
+    <h2>Quantidade Disponível</h2>
+    <h3>Avaliação</h3>
+</div>
 */

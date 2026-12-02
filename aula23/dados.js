@@ -287,3 +287,58 @@ let produtos = [
 //eletrônicos: 25 off
 
 // Atividade 3 - O Cleitinho quer criar departamentos mais organizados dentro site, pra isso você precisa categorizar os produtos em arrays separados. Crie uma função que receba o array original (com todos os produtos de todas as categorias) e um nome de categoria. Essa função deverá retornar o array filtrado, com apenas os produtos da categoria recebida como parâmetro.
+
+
+// Atividade 5 - O Cleitinho quer ver a loja separada por departamentos. Mostre na tela TODOS os produtos, agrupados por categoria, dentro da div de id "atividade5" do index.html.
+
+/*
+OBJETIVO
+Para cada categoria (papelaria, moveis, livros e eletronicos), crie um bloco com o título da categoria e os cards dos produtos dela.
+
+ESTRUTURA FINAL ESPERADA (o <h1>Todas as Categorias</h1> já está no index.html):
+
+<div id="atividade5">
+    <h1>Todas as Categorias</h1>
+
+    <div>
+        <h1>papelaria</h1>
+        <!-- cards dos produtos de papelaria, gerados pela função adicionarCard -->
+    </div>
+
+    <div>
+        <h1>moveis</h1>
+        <!-- cards dos produtos de moveis -->
+    </div>
+
+    ... e assim por diante para livros e eletronicos
+</div>
+
+PASSO A PASSO
+1. Selecione a div #atividade5 com document.querySelector.
+2. Crie um array com os nomes das categorias:
+   ['papelaria', 'moveis', 'livros', 'eletronicos']
+3. Percorra esse array (forEach). Para CADA categoria:
+   a. Crie uma <div> com document.createElement('div').
+   b. Crie um <h1> com document.createElement('h1') e coloque o nome da categoria nele (innerHTML).
+   c. Coloque o <h1> dentro da div da categoria (appendChild).
+   d. Use a função da Atividade 3 (filtrarPorCategoria) para pegar só os produtos dessa categoria.
+   e. Percorra os produtos filtrados e chame adicionarCard(divDaCategoria, produto) para cada um.
+   f. Coloque a div da categoria dentro da #atividade5 (appendChild).
+
+FUNÇÕES QUE VOCÊ VAI REAPROVEITAR
+- filtrarPorCategoria(arrayProdutos, categoria)  -> Atividade 3 (atividade3.js)
+- adicionarCard(elementoPai, item)               -> Atividade 4 (atividade4.js)
+
+ATENÇÃO: confira se a adicionarCard altera o HTML do elemento pai (elementoPai.innerHTML += ...).
+Se ela fizer só elementoPai += ..., os cards NÃO aparecem na tela (é o mesmo bug do exemplo do DOM.js).
+
+CHECKLIST - ao abrir o index.html você deve ver:
+[ ] O título "Todas as Categorias" aparece uma única vez, no topo.
+[ ] Aparecem 4 blocos, um para cada categoria, cada um com o nome da categoria como título.
+[ ] Cada bloco mostra apenas produtos daquela categoria.
+[ ] Papelaria tem 7 cards, Móveis tem 6, Livros tem 5 e Eletrônicos tem 7 (25 no total).
+[ ] Nenhum erro aparece no console (F12 -> Console).
+
+DESAFIO EXTRA (opcional)
+Em vez de escrever o array de categorias na mão, descubra as categorias a partir do array produtos (dica: map + filtro de repetidos).
+*/

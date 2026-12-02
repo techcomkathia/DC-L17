@@ -20,4 +20,22 @@ divExemplo.style.color = 'red'
 divExemplo.classList.add('classe')
 
 
-//conteúdo
+
+
+const divMain = document.querySelector('#atividade5')
+
+function adicionarTitulo(texto){
+
+    // FORMA 1: pelo innerHTML (escrevendo o HTML como texto)
+    //o erro era pq estava faltando a propriedade innerHTML
+    divMain.innerHTML += `<h1>${texto}</h1>`
+
+    // FORMA 2: criando o elemento com o document
+    let titulo = document.createElement('h1') // cria um <h1> vazio
+    titulo.innerHTML = texto                  // coloca o texto dentro dele
+    divMain.appendChild(titulo)               // adiciona o <h1> no final da div (pai)
+}
+
+adicionarTitulo('teste de funcao')
+
+
