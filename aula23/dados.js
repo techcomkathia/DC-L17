@@ -297,16 +297,16 @@ Para cada categoria (papelaria, moveis, livros e eletronicos), crie um bloco com
 
 ESTRUTURA FINAL ESPERADA (o <h1>Todas as Categorias</h1> já está no index.html):
 
-<div id="atividade5">
-    <h1>Todas as Categorias</h1>
+<div id="atividade5" class="secao">
+    <h1 class="titulo-secao">Todas as Categorias</h1>
 
-    <div>
-        <h1>papelaria</h1>
+    <div class="categoria">
+        <h1 class="categoria-titulo">papelaria</h1>
         <!-- cards dos produtos de papelaria, gerados pela função adicionarCard -->
     </div>
 
-    <div>
-        <h1>moveis</h1>
+    <div class="categoria">
+        <h1 class="categoria-titulo">moveis</h1>
         <!-- cards dos produtos de moveis -->
     </div>
 
@@ -318,12 +318,17 @@ PASSO A PASSO
 2. Crie um array com os nomes das categorias:
    ['papelaria', 'moveis', 'livros', 'eletronicos']
 3. Percorra esse array (forEach). Para CADA categoria:
-   a. Crie uma <div> com document.createElement('div').
-   b. Crie um <h1> com document.createElement('h1') e coloque o nome da categoria nele (innerHTML).
+   a. Crie uma <div> com document.createElement('div') e adicione a classe 'categoria' (classList.add).
+   b. Crie um <h1> com document.createElement('h1'), coloque o nome da categoria nele (innerHTML) e adicione a classe 'categoria-titulo'.
    c. Coloque o <h1> dentro da div da categoria (appendChild).
    d. Use a função da Atividade 3 (filtrarPorCategoria) para pegar só os produtos dessa categoria.
    e. Percorra os produtos filtrados e chame adicionarCard(divDaCategoria, produto) para cada um.
    f. Coloque a div da categoria dentro da #atividade5 (appendChild).
+
+CSS PRONTO (style.css) - classes que você pode usar:
+- categoria / categoria-titulo          -> div e título de cada categoria
+- card-produto / card-nome / card-preco
+  card-quantidade / card-avaliacao      -> card do produto (já usadas na adicionarCard)
 
 FUNÇÕES QUE VOCÊ VAI REAPROVEITAR
 - filtrarPorCategoria(arrayProdutos, categoria)  -> Atividade 3 (atividade3.js)

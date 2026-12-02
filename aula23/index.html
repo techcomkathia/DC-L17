@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <!-- estilo pronto para as atividades -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <main>
-        <div id="exemplo">
+        <div id="exemplo" class="secao">
 
             <div>
                 <h1></h1>
@@ -19,16 +21,16 @@
 
         </div>
 
-        <div id="atividade4" >
+        <div id="atividade4" class="secao grade-cards">
            
         </div>
 
-        <div id="atividade5">
+        <div id="atividade5" class="secao">
 
-             <h1>Todas as Categorias</h1>
+             <h1 class="titulo-secao">Todas as Categorias</h1>
             
-            <div>
-                <h1>Titulo da Categoria</h1>
+            <div class="categoria">
+                <h1 class="categoria-titulo">Titulo da Categoria</h1>
                 <!-- todos os cards de produtos da categoria -->
             </div>
 
@@ -40,8 +42,12 @@
     </main>
     <!-- script que carrega os dandos antes dos outros arquivos-->
     <script src="dados.js"></script>
+    <!-- função filtrarPorCategoria (atividade 3) -->
+    <script src="atividade3.js"></script>
     <!-- ao executar qualquer manipulação nesse próximo arquivo ele terá acesso a variável produtos -->
     <script src="DOM.js"></script>
+    <!-- cards da atividade 4 -->
+    <script src="atividade4.js"></script>
 
 </body>
 </html>

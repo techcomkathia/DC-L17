@@ -1,0 +1,155 @@
+/* =========================================================
+   ESTILO DA LOJA DO CLEITINHO - pronto para usar nas atividades
+   Você NÃO precisa mexer neste arquivo.
+   Basta colocar as classes no HTML (ou no texto do innerHTML).
+   ========================================================= */
+
+
+/* ---------- CORES (variáveis) ---------- */
+:root {
+    --cor-fundo: #f4f1ec;
+    --cor-card: #ffffff;
+    --cor-texto: #2d2a26;
+    --cor-suave: #7a746b;
+    --cor-principal: #e0703a;   /* laranja */
+    --cor-destaque: #2f8f6b;    /* verde (preço) */
+    --cor-estrela: #f2b705;     /* amarelo (avaliação) */
+    --sombra: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ---------- PÁGINA ---------- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+
+/* ---------- SEÇÃO (cada bloco de atividade) ----------
+   Uso: <div id="atividade4" class="secao"> */
+.secao {
+    background-color: #fbfaf8;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 32px;
+}
+
+
+/* ---------- TÍTULO GRANDE DA SEÇÃO ----------
+   Uso: <h1 class="titulo-secao">Todas as Categorias</h1> */
+.titulo-secao {
+    margin: 0 0 20px;
+    font-size: 2rem;
+    color: var(--cor-principal);
+}
+
+
+/* ---------- GRADE DE CARDS ----------
+   Coloca os cards lado a lado e quebra a linha sozinha.
+   Uso: <div class="grade-cards"> ...cards... </div> */
+.grade-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+
+/* ---------- CATEGORIA (Atividade 5) ----------
+   A div da categoria já funciona como grade:
+   o título ocupa a linha inteira e os cards ficam lado a lado.
+   Uso:
+   <div class="categoria">
+       <h1 class="categoria-titulo">papelaria</h1>
+       ...cards...
+   </div> */
+.categoria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.categoria-titulo {
+    grid-column: 1 / -1;   /* ocupa a linha toda */
+    margin: 0;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--cor-principal);
+    font-size: 1.4rem;
+    text-transform: capitalize;  /* papelaria -> Papelaria */
+}
+
+
+/* ---------- CARD DO PRODUTO ----------
+   Uso:
+   <div class="card-produto">
+       <h1 class="card-nome">Nome</h1>
+       <h2 class="card-preco">R$ 10</h2>
+       <h2 class="card-quantidade">Quantidade Disponível: 5</h2>
+       <h3 class="card-avaliacao">Avaliação: 4.8</h3>
+   </div> */
+.card-produto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background-color: var(--cor-card);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s;
+}
+
+/* efeito ao passar o mouse */
+.card-produto:hover {
+    transform: translateY(-4px);
+}
+
+.card-nome {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+
+.card-preco {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--cor-destaque);
+}
+
+.card-quantidade {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: normal;
+    color: var(--cor-suave);
+}
+
+.card-avaliacao {
+    margin: auto 0 0;   /* empurra a avaliação para o fim do card */
+    font-size: 0.9rem;
+}
+
+/* coloca uma estrelinha antes do texto da avaliação */
+.card-avaliacao::before {
+    content: "★ ";
+    color: var(--cor-estrela);
+}
+
+
+/* ---------- ETIQUETA DE DESCONTO (opcional) ----------
+   Uso: <span class="etiqueta-desconto">35% OFF</span> */
+.etiqueta-desconto {
+    align-self: flex-start;
+    background-color: var(--cor-principal);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+}

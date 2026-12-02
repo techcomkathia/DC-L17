@@ -12,3 +12,10 @@ console.log(livros)
 
 let eletronicos = filtrarPorCategoria(produtos, 'eletronicos')
 console.log(eletronicos)
+
+let moveis = filtrarPorCategoria(produtos, 'moveis')
+console.log(moveis)
+
+
+let papelaria = filtrarPorCategoria(produtos, 'papelaria')
+console.log(papelaria)

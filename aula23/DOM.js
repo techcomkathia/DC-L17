@@ -28,11 +28,12 @@ function adicionarTitulo(texto){
 
     // FORMA 1: pelo innerHTML (escrevendo o HTML como texto)
     //o erro era pq estava faltando a propriedade innerHTML
-    divMain.innerHTML += `<h1>${texto}</h1>`
+    divMain.innerHTML += `<h1 class="categoria-titulo">${texto}</h1>`
 
     // FORMA 2: criando o elemento com o document
     let titulo = document.createElement('h1') // cria um <h1> vazio
     titulo.innerHTML = texto                  // coloca o texto dentro dele
+    titulo.classList.add('categoria-titulo')  // coloca a classe do CSS (igual a class="..." no HTML)
     divMain.appendChild(titulo)               // adiciona o <h1> no final da div (pai)
 }
 
