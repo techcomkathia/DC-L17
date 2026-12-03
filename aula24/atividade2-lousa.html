@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 2 - Lousa Mágica</title>
+
+    <style>
+        /* ---------- PÁGINA ---------- */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f1ec;
+            color: #2d2a26;
+        }
+
+        .cena {
+            text-align: center;
+            padding: 32px;
+        }
+
+        .titulo {
+            margin: 0 0 8px;
+            font-size: 2rem;
+        }
+
+        .subtitulo {
+            margin: 0 0 24px;
+            color: #7a746b;
+        }
+
+        /* ---------- LOUSA ---------- */
+        /* moldura de madeira */
+        .lousa {
+            width: 420px;
+            max-width: 90vw;
+            padding: 18px;
+            margin: 0 auto 28px;
+            background-color: #a0673a;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        /* centro da lousa: é ESTE que muda de cor */
+        .lousa-centro {
+            height: 260px;
+            display: flex;              /* centraliza o texto do desafio extra 2 */
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            border-radius: 6px;
+            background-color: black;
+            transition: background-color 0.4s;  /* troca de cor suave */
+        }
+
+        /* ---------- BOTÕES ---------- */
+        .botoes {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .botao {
+            width: 110px;
+            padding: 12px 0;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .botao:hover {
+            opacity: 0.85;
+        }
+
+        .botao:active {
+            transform: scale(0.95);
+        }
+
+        .botao-vermelho { background-color: red; }
+        .botao-verde    { background-color: green; }
+        .botao-azul     { background-color: blue; }
+
+        /* ---------- ENUNCIADO ---------- */
+        .enunciado {
+            max-width: 560px;
+            margin: 36px auto 0;
+            padding: 20px 24px;
+            text-align: left;
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            line-height: 1.5;
+        }
+
+        .enunciado h2 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .enunciado h3 {
+            margin: 16px 0 4px;
+            font-size: 1rem;
+        }
+
+        .enunciado ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .enunciado code {
+            background-color: #f1ede6;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="cena">
+        <h1 class="titulo">✨ Lousa Mágica</h1>
+        <p class="subtitulo">Escolha uma cor. Passe o mouse na lousa para apagar.</p>
+
+        <div class="lousa">
+            <div id="centroLousa" class="lousa-centro"></div>
+        </div>
+
+        <div class="botoes">
+            <button id="botaoVermelho" class="botao botao-vermelho">Vermelho</button>
+            <button id="botaoVerde" class="botao botao-verde">Verde</button>
+            <button id="botaoAzul" class="botao botao-azul">Azul</button>
+        </div>
+
+        <!-- ENUNCIADO DA ATIVIDADE -->
+        <section class="enunciado">
+            <h2>📋 Atividade 2 - Lousa Mágica</h2>
+            <p>
+                Faça a lousa mudar de cor usando eventos de <strong>clique</strong>
+                e de <strong>mouse</strong>.
+            </p>
+
+            <h3>Regras</h3>
+            <ul>
+                <li>A lousa começa preta.</li>
+                <li>Ao clicar em um botão, o <strong>centro</strong> da lousa fica da cor do botão (a moldura de madeira não muda).</li>
+                <li>Ao passar o mouse por cima da lousa, o centro volta a ser <strong>preto</strong>.</li>
+            </ul>
+
+            <h3>Checklist</h3>
+            <ul>
+                <li>Cada botão pinta o centro da lousa com a sua cor.</li>
+                <li>Passar o mouse sobre a lousa deixa o centro preto de novo.</li>
+                <li>Nenhum erro aparece no console (F12 → Console).</li>
+            </ul>
+
+            <h3>Desafios extras</h3>
+            <ul>
+                <li>Use <strong>uma única função</strong> que recebe a cor como parâmetro para os três botões.</li>
+                <li>Escreva o nome da cor dentro da lousa e apague o texto quando ela voltar a ser preta.</li>
+                <li>Faça a lousa apagar só com <strong>dois cliques</strong> nela, em vez de passar o mouse.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="atividade2-lousa.js"></script>
+</body>
+</html>

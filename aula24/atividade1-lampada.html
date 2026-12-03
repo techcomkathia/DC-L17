@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 1 - Lâmpada</title>
+
+    <style>
+        /* ---------- PÁGINA ---------- */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #1f2430;   /* quarto escuro */
+            color: #f4f1ec;
+            transition: background-color 0.4s;
+        }
+
+        /* classe usada no desafio extra "Ilumine o quarto" */
+        body.quarto-iluminado {
+            background-color: #fff4cc;
+            color: #2d2a26;
+        }
+
+        /* ---------- CAIXA CENTRAL ---------- */
+        .cena {
+            text-align: center;
+            padding: 32px;
+        }
+
+        .titulo {
+            margin: 0 0 24px;
+            font-size: 2rem;
+        }
+
+        /* ---------- LÂMPADA ---------- */
+        .lampada {
+            width: 200px;
+            height: 260px;
+        }
+
+        /* ---------- MENSAGEM ---------- */
+        .mensagem {
+            min-height: 24px;
+            margin: 16px 0 24px;
+            font-size: 1.1rem;
+        }
+
+        /* ---------- BOTÕES ---------- */
+        .botoes {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .botao {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .botao:hover {
+            opacity: 0.85;
+        }
+
+        /* efeito de "apertar" o botão */
+        .botao:active {
+            transform: scale(0.95);
+        }
+
+        .botao-trocar  { background-color: #3b7dd8; }  /* azul */
+        .botao-acender { background-color: #e0a800; }  /* amarelo */
+        .botao-apagar  { background-color: #5c6268; }  /* cinza */
+
+        /* ---------- ENUNCIADO ---------- */
+        .enunciado {
+            max-width: 560px;
+            margin: 36px auto 0;
+            padding: 20px 24px;
+            text-align: left;
+            background-color: #ffffff;
+            color: #2d2a26;
+            border-radius: 14px;
+            line-height: 1.5;
+        }
+
+        .enunciado h2 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .enunciado h3 {
+            margin: 16px 0 4px;
+            font-size: 1rem;
+        }
+
+        .enunciado ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .enunciado code {
+            background-color: #f1ede6;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="cena">
+        <h1 class="titulo">💡 A Lâmpada</h1>
+
+        <!-- a lâmpada começa QUEBRADA -->
+        <img id="lampada" class="lampada" src="img/lampada-quebrada.svg" alt="Lâmpada quebrada">
+
+        <!-- aqui aparecem os avisos para o usuário -->
+        <p id="mensagem" class="mensagem">A lâmpada está quebrada. Troque antes de acender!</p>
+
+        <div class="botoes">
+            <button id="botaoTrocar" class="botao botao-trocar">Trocar lâmpada</button>
+            <button id="botaoAcender" class="botao botao-acender">Acender lâmpada</button>
+            <button id="botaoApagar" class="botao botao-apagar">Apagar lâmpada</button>
+        </div>
+
+        <!-- ENUNCIADO DA ATIVIDADE -->
+        <section class="enunciado">
+            <h2>📋 Atividade 1 - A Lâmpada</h2>
+            <p>
+                A lâmpada começa <strong>quebrada</strong>. Faça os três botões funcionarem,
+                trocando a imagem e mostrando avisos na mensagem abaixo da lâmpada.
+                A lâmpada só pode estar em um destes estados: <strong>quebrada</strong>,
+                <strong>apagada</strong> ou <strong>acesa</strong>.
+            </p>
+
+            <h3>Regras</h3>
+            <ul>
+                <li><strong>Trocar lâmpada:</strong> só funciona se a lâmpada estiver quebrada. Depois da troca, ela fica apagada.</li>
+                <li><strong>Acender lâmpada:</strong> só funciona se a lâmpada estiver apagada.</li>
+                <li><strong>Apagar lâmpada:</strong> só funciona se a lâmpada estiver acesa.</li>
+                <li>Não é permitido trocar a lâmpada enquanto ela está acesa (segurança em primeiro lugar!).</li>
+                <li>Quando a ação não for permitida, a imagem não muda: mostre um aviso explicando o motivo.</li>
+            </ul>
+
+            <h3>Imagens</h3>
+            <ul>
+                <li><code>img/lampada-quebrada.svg</code></li>
+                <li><code>img/lampada-apagada.svg</code></li>
+                <li><code>img/lampada-acesa.svg</code></li>
+            </ul>
+
+            <h3>Checklist</h3>
+            <ul>
+                <li>Com a lâmpada quebrada, "Acender" e "Apagar" só mostram um aviso.</li>
+                <li>"Trocar" deixa a lâmpada apagada.</li>
+                <li>"Acender" deixa a lâmpada acesa, e "Apagar" volta para apagada.</li>
+                <li>Com a lâmpada acesa, "Trocar" pede para apagar antes.</li>
+                <li>Clicar duas vezes no mesmo botão mostra um aviso de "já está...".</li>
+                <li>Nenhum erro aparece no console (F12 → Console).</li>
+            </ul>
+
+            <h3>Desafios extras</h3>
+            <ul>
+                <li>Ilumine o quarto: quando a lâmpada acender, adicione a classe <code>quarto-iluminado</code> no <code>body</code>.</li>
+                <li>Lâmpada que queima: ao acender, ela tem 20% de chance de queimar (<code>Math.random()</code>).</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="atividade1-lampada.js"></script>
+</body>
+</html>

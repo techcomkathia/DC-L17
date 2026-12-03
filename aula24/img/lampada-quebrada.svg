@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" width="200" height="260">
+  <!-- vidro (escurecido) -->
+  <circle cx="100" cy="90" r="70" fill="#cfd4d8" stroke="#7d868e" stroke-width="4"/>
+  <polygon points="62,140 138,140 126,190 74,190" fill="#cfd4d8" stroke="#7d868e" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="66" y="132" width="68" height="16" fill="#cfd4d8"/>
+  <!-- buraco no vidro -->
+  <polygon points="70,40 95,55 88,70 110,78 98,95 120,100 80,110 72,85 58,70" fill="#2b2f33" stroke="#7d868e" stroke-width="2" stroke-linejoin="round"/>
+  <!-- rachaduras -->
+  <polyline points="120,100 140,92 152,105" fill="none" stroke="#4b5258" stroke-width="2.5"/>
+  <polyline points="110,78 132,60 140,40" fill="none" stroke="#4b5258" stroke-width="2.5"/>
+  <polyline points="80,110 70,130 76,150" fill="none" stroke="#4b5258" stroke-width="2.5"/>
+  <!-- filamento partido -->
+  <path d="M85 185 L85 128 Q88 118 92 122" fill="none" stroke="#5c6268" stroke-width="3"/>
+  <path d="M115 185 L115 120 Q110 110 106 116" fill="none" stroke="#5c6268" stroke-width="3"/>
+  <!-- cacos -->
+  <polygon points="40,248 52,240 56,252" fill="#cfd4d8" stroke="#7d868e" stroke-width="2"/>
+  <polygon points="150,250 160,238 168,252" fill="#cfd4d8" stroke="#7d868e" stroke-width="2"/>
+  <!-- rosca -->
+  <rect x="72" y="190" width="56" height="12" rx="4" fill="#8d959c"/>
+  <rect x="74" y="204" width="52" height="12" rx="4" fill="#a4abb1"/>
+  <rect x="76" y="218" width="48" height="12" rx="4" fill="#8d959c"/>
+  <path d="M86 232 L114 232 L104 246 L96 246 Z" fill="#5c6268"/>
+</svg>

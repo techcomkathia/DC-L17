@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" width="200" height="260">
+  <!-- vidro -->
+  <circle cx="100" cy="90" r="70" fill="#e9edf1" stroke="#9aa4ad" stroke-width="4"/>
+  <polygon points="62,140 138,140 126,190 74,190" fill="#e9edf1" stroke="#9aa4ad" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="66" y="132" width="68" height="16" fill="#e9edf1"/>
+  <!-- filamento -->
+  <path d="M85 185 L85 120 Q92 100 100 120 Q108 100 115 120 L115 185" fill="none" stroke="#7a828a" stroke-width="3"/>
+  <!-- rosca -->
+  <rect x="72" y="190" width="56" height="12" rx="4" fill="#8d959c"/>
+  <rect x="74" y="204" width="52" height="12" rx="4" fill="#a4abb1"/>
+  <rect x="76" y="218" width="48" height="12" rx="4" fill="#8d959c"/>
+  <path d="M86 232 L114 232 L104 246 L96 246 Z" fill="#5c6268"/>
+</svg>
