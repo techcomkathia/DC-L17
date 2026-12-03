@@ -42,11 +42,22 @@
             height: 260px;
         }
 
-        /* ---------- MENSAGEM ---------- */
-        .mensagem {
+        /* ---------- AVISO ---------- */
+        .aviso {
+            max-width: 420px;
             min-height: 24px;
-            margin: 16px 0 24px;
+            margin: 16px auto 24px;
+            padding: 10px 16px;
+            border: 2px dashed #7a828a;
+            border-radius: 10px;
             font-size: 1.1rem;
+        }
+
+        /* enquanto o parágrafo estiver vazio, mostra onde o aviso vai aparecer */
+        .aviso:empty::before {
+            content: "Os avisos aparecem aqui";
+            color: #7a828a;
+            font-style: italic;
         }
 
         /* ---------- BOTÕES ---------- */
@@ -112,6 +123,7 @@
             background-color: #f1ede6;
             padding: 1px 6px;
             border-radius: 4px;
+            word-break: break-all;   /* quebra links longos */
         }
     </style>
 </head>
@@ -121,10 +133,10 @@
         <h1 class="titulo">💡 A Lâmpada</h1>
 
         <!-- a lâmpada começa QUEBRADA -->
-        <img id="lampada" class="lampada" src="img/lampada-quebrada.svg" alt="Lâmpada quebrada">
+        <img id="lampada" class="lampada" src="https://raw.githubusercontent.com/techcomkathia/DC-L17/main/aula24/img/lampada-quebrada.svg" alt="Lâmpada quebrada">
 
-        <!-- aqui aparecem os avisos para o usuário -->
-        <p id="mensagem" class="mensagem">A lâmpada está quebrada. Troque antes de acender!</p>
+        <!-- parágrafo de avisos: começa vazio e o texto é preenchido pelo JavaScript -->
+        <p id="aviso" class="aviso"></p>
 
         <div class="botoes">
             <button id="botaoTrocar" class="botao botao-trocar">Trocar lâmpada</button>
@@ -137,7 +149,8 @@
             <h2>📋 Atividade 1 - A Lâmpada</h2>
             <p>
                 A lâmpada começa <strong>quebrada</strong>. Faça os três botões funcionarem,
-                trocando a imagem e mostrando avisos na mensagem abaixo da lâmpada.
+                trocando a imagem e escrevendo os avisos no parágrafo de id <code>aviso</code>,
+                que fica entre a lâmpada e os botões e começa vazio.
                 A lâmpada só pode estar em um destes estados: <strong>quebrada</strong>,
                 <strong>apagada</strong> ou <strong>acesa</strong>.
             </p>
@@ -149,13 +162,15 @@
                 <li><strong>Apagar lâmpada:</strong> só funciona se a lâmpada estiver acesa.</li>
                 <li>Não é permitido trocar a lâmpada enquanto ela está acesa (segurança em primeiro lugar!).</li>
                 <li>Quando a ação não for permitida, a imagem não muda: mostre um aviso explicando o motivo.</li>
+                <li>Quando a ação der certo, também mostre um aviso dizendo o que aconteceu (ex.: "Luz acesa!").</li>
+                <li>Você decide o texto de cada aviso. Ele deve ser claro para quem está usando a página.</li>
             </ul>
 
             <h3>Imagens</h3>
             <ul>
-                <li><code>img/lampada-quebrada.svg</code></li>
-                <li><code>img/lampada-apagada.svg</code></li>
-                <li><code>img/lampada-acesa.svg</code></li>
+                <li><code>https://raw.githubusercontent.com/techcomkathia/DC-L17/main/aula24/img/lampada-quebrada.svg</code></li>
+                <li><code>https://raw.githubusercontent.com/techcomkathia/DC-L17/main/aula24/img/lampada-apagada.svg</code></li>
+                <li><code>https://raw.githubusercontent.com/techcomkathia/DC-L17/main/aula24/img/lampada-acesa.svg</code></li>
             </ul>
 
             <h3>Checklist</h3>
