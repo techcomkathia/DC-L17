@@ -10,7 +10,111 @@
     <button onclick="mostrarMensagem()" onmouseover="mostrarTexto()" onmouseout="apagarTexto()">Click em mim</button>
     <p id="texto"></p>
 
+    <button id="btn2">Evento no JS</button>
+
+    <br>
+
+    <input type="text" id="coisa">
+    <button id="btnCoisa">Cadastrar</button>
+
+    <div id="listaCoisas"> </div>
+
+    <form id="formulario">
+        <input type="text" id="coisaForm">
+        <input type="submit" id="btnCoisaForm">
+    </form>
+
     <script>
+        const inputCoisa = document.getElementById('coisa') //informação
+        const btnCoisa = document.getElementById('btnCoisa') //evento
+        const listaCoisa = document.getElementById('listaCoisas') //renderização da info
+
+
+        const btnCoisaForm = document.getElementById('btnCoisaForm') //evento
+        const inputCoisaForm = document.getElementById('coisaForm') //informação
+        const formulario = document.getElementById('formulario')
+
+        function mostrarInfo(){
+            //criação do elemento
+            const item = document.createElement('p')
+            //adição de conteúdo
+            item.innerHTML= inputCoisa.value
+            //atribuição do filho ao pai
+            //pat.appendChild(filho)
+            listaCoisa.appendChild(item)
+
+            
+        }
+
+        function mostrarInfoForm(){
+            //criação do elemento
+            const item = document.createElement('p')
+            //adição de conteúdo
+            item.innerHTML= inputCoisaForm.value
+            //atribuição do filho ao pai
+            //pat.appendChild(filho)
+            listaCoisa.appendChild(item)            
+        }
+
+        btnCoisa.addEventListener('click', mostrarInfo)
+        // formulario.addEventListener('submit', mostrarInfoForm) //exemplo de recarregamento da página
+        //formulário submentido vai ter o comportamento de executar a função e recarregar a página 
+
+        formulario.addEventListener('submit', (evento)=>{
+            evento.preventDefault() //elimina o recarregamento da página para o evento de submissão do formulário
+            //executa a função 
+            mostrarInfoForm()
+            //limpa campos
+            inputCoisaForm.value =''
+        })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //selecionar o objeto que 'dispara' o evento
+        const btn2 = document.querySelector('#btn2')
+
+        //elementoDoDOM.addEventListener('evento', funcao de callback)
+
+        btn2.addEventListener('click', mostrarTexto)
+        //sempre que a função de callback do escutador de eventos precisar receber parâmetros, vamos envelopar em uma arry function
+        btn2.addEventListener('mouseOver', ()=> alert('minha mensagem'))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //Link da atividade no chat ;)
+        // Ou acesse o repositório na aula 24 e use o arquivo base 'atividade1-lampada.html'
+
+
 
         function mostrarMensagem(){
             alert('O botão foi clicado')
