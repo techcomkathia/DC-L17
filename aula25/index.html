@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <form action="" id='login'>
+        <!-- nome e senha -->
+         <input type="text" name="nome" id="nome" placeholder="Digite seu nome">
+         <input type="password" name="senha" id="senha" placeholder="Digite sua senha">
+         <button type="submit">Entrar</button>
+    </form>
+
+    <p id='texto'></p>
+
+    <script>
+        // captar o formulário
+        const formulario = document.getElementById('login');
+        const senha = document.getElementById('senha');
+        const texto = document.getElementById('texto');
+
+        // verificar se a senha é 123
+        // evitar que a página seja recarregada com o envio do formulário
+
+        formulario.addEventListener('submit', (evento) => {
+            //remoção do comportamento padrão 
+            evento.preventDefault();
+
+            if(senha.value === '123'){
+                texto.innerHTML = 'Senha correta';
+                //limpar os dados do formulario
+                formulario.reset();
+                //limpa TODOS os campos, mas pode ser feito individualmente com o campo.value=''
+            } else {
+                texto.innerHTML = 'Senha incorreta';
+            }
+            
+        });
+
+    </script>
+    
+</body>
+</html>
