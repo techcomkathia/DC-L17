@@ -1,9 +1,11 @@
 // GABARITO - Atividade 3 - Lista de Tarefas
+// VERSÃO COMPLETA: regras obrigatórias + desafios extras (marcados com "DESAFIO EXTRA")
+// A versão básica, só com as regras obrigatórias, está em atividade3-tarefas-basico.js
 
 // ===== 1. SELECIONANDO OS ELEMENTOS =====
 const formTarefa = document.getElementById('formTarefa')     // evento (submit)
 const campoTarefa = document.getElementById('campoTarefa')   // informação (o que foi digitado)
-const aviso = document.getElementById('aviso')
+const aviso = document.getElementById('aviso') 
 const contador = document.getElementById('contador')
 const listaTarefas = document.getElementById('listaTarefas') // onde as tarefas aparecem
 
@@ -11,7 +13,6 @@ const listaTarefas = document.getElementById('listaTarefas') // onde as tarefas 
 // ===== 2. ARRAY COM OS TEXTOS DAS TAREFAS =====
 // ajuda a contar as tarefas e a saber se uma tarefa já existe
 let tarefas = []
-
 
 // ===== 3. FUNÇÕES =====
 
