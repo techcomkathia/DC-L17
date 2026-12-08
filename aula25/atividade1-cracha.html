@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 1 - Crachá do Evento</title>
+
+    <style>
+        /* ---------- PÁGINA ---------- */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #eef2f7;
+            color: #2d2a26;
+        }
+
+        .cena {
+            width: 560px;
+            max-width: 92vw;
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        .titulo {
+            margin: 0 0 24px;
+            font-size: 2rem;
+        }
+
+        /* ---------- CAIXA DO FORMULÁRIO ---------- */
+        .caixa {
+            padding: 24px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            text-align: left;
+        }
+
+        /* ---------- FORMULÁRIO ---------- */
+        .formulario {
+            display: flex;
+            flex-direction: column;   /* um campo embaixo do outro */
+            gap: 14px;
+        }
+
+        .rotulo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .campo {
+            padding: 12px 14px;
+            border: 2px solid #c9d2dc;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: normal;
+            outline: none;
+        }
+
+        /* borda colorida quando o input está selecionado */
+        .campo:focus {
+            border-color: #6c4ad8;
+        }
+
+        .botao {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fff;
+            background-color: #6c4ad8;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .botao:hover {
+            opacity: 0.85;
+        }
+
+        .botao:active {
+            transform: scale(0.95);
+        }
+
+        /* ---------- AVISO ---------- */
+        .aviso {
+            min-height: 22px;
+            margin: 10px 0 0;
+            font-size: 0.95rem;
+            color: #c0392b;          /* vermelho */
+        }
+
+        /* ---------- CRACHÁ ---------- */
+        .cracha {
+            width: 260px;
+            margin: 28px auto 0;
+            padding-bottom: 24px;
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* faixa colorida no topo do crachá */
+        .cracha-faixa {
+            height: 70px;
+            background-color: #6c4ad8;
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 2px;
+            line-height: 50px;
+        }
+
+        .cracha-foto {
+            width: 120px;
+            height: 120px;
+            margin-top: -40px;       /* a foto "sobe" por cima da faixa */
+            border: 5px solid #ffffff;
+            border-radius: 50%;      /* foto redonda */
+            object-fit: cover;       /* a imagem preenche o círculo sem esticar */
+            background-color: #dfe5ec;
+        }
+
+        .cracha-nome {
+            margin: 12px 16px 4px;
+            font-size: 1.4rem;
+        }
+
+        .cracha-cargo {
+            display: inline-block;
+            margin: 0;
+            padding: 4px 14px;
+            border-radius: 20px;
+            background-color: #efeafc;
+            color: #6c4ad8;
+            font-weight: bold;
+        }
+
+        /* ---------- CLASSE QUE ESCONDE ---------- */
+        /* qualquer elemento com a classe "oculto" some da tela */
+        .oculto {
+            display: none;
+        }
+
+        /* ---------- ENUNCIADO ---------- */
+        .enunciado {
+            margin-top: 36px;
+            padding: 20px 24px;
+            text-align: left;
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            line-height: 1.5;
+        }
+
+        .enunciado h2 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .enunciado h3 {
+            margin: 16px 0 4px;
+            font-size: 1rem;
+        }
+
+        .enunciado ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .enunciado code {
+            background-color: #f1ede6;
+            padding: 1px 6px;
+            border-radius: 4px;
+            word-break: break-all;   /* quebra links longos */
+        }
+    </style>
+</head>
+<body>
+
+    <main class="cena">
+        <h1 class="titulo">🪪 Crachá do Evento</h1>
+
+        <div class="caixa">
+            <!-- formulário com os dados do crachá -->
+            <form id="formCracha" class="formulario">
+                <label class="rotulo">
+                    Link da foto
+                    <input id="campoImagem" class="campo" type="text" placeholder="Cole aqui o link de uma imagem">
+                </label>
+
+                <label class="rotulo">
+                    Nome
+                    <input id="campoNome" class="campo" type="text" placeholder="Ex.: Ana Souza">
+                </label>
+
+                <label class="rotulo">
+                    Cargo
+                    <input id="campoCargo" class="campo" type="text" placeholder="Ex.: Desenvolvedora Front-End">
+                </label>
+
+                <button id="botaoGerar" class="botao" type="submit">Gerar crachá</button>
+            </form>
+
+            <!-- parágrafo de avisos: começa vazio -->
+            <p id="aviso" class="aviso"></p>
+        </div>
+
+        <!-- CRACHÁ: já existe, mas começa ESCONDIDO por causa da classe "oculto" -->
+        <div id="cracha" class="cracha oculto">
+            <div class="cracha-faixa">DC EVENTO</div>
+            <img id="crachaFoto" class="cracha-foto" src="" alt="Foto do participante">
+            <h2 id="crachaNome" class="cracha-nome"></h2>
+            <p id="crachaCargo" class="cracha-cargo"></p>
+        </div>
+
+        <!-- ENUNCIADO DA ATIVIDADE -->
+        <section class="enunciado">
+            <h2>📋 Atividade 1 - Crachá do Evento</h2>
+            <p>
+                Use o formulário para montar o crachá de um participante. O crachá
+                <strong>já existe</strong> na página, mas está escondido pela classe
+                <code>oculto</code>. Quando o formulário for enviado, coloque a foto,
+                o nome e o cargo no crachá e <strong>retire a classe</strong> para ele aparecer.
+            </p>
+
+            <h3>Elementos da página</h3>
+            <ul>
+                <li><code>#formCracha</code>: o formulário</li>
+                <li><code>#campoImagem</code>, <code>#campoNome</code> e <code>#campoCargo</code>: os campos de texto</li>
+                <li><code>#aviso</code>: parágrafo para os avisos (começa vazio)</li>
+                <li><code>#cracha</code>: o crachá (começa com a classe <code>oculto</code>)</li>
+                <li><code>#crachaFoto</code>: a imagem do crachá</li>
+                <li><code>#crachaNome</code> e <code>#crachaCargo</code>: onde ficam o nome e o cargo</li>
+            </ul>
+
+            <h3>Regras</h3>
+            <ul>
+                <li>Ao clicar em "Gerar crachá" (ou apertar Enter), a página <strong>não</strong> pode recarregar.</li>
+                <li>Os três campos são obrigatórios. Se algum estiver vazio (ou só com espaços), mostre um aviso e não mostre o crachá.</li>
+                <li>Com tudo preenchido, a foto, o nome e o cargo vão para o crachá e ele aparece na tela.</li>
+                <li>Quando o crachá aparecer, o aviso anterior deve sumir.</li>
+                <li>Depois de gerar, limpe os campos do formulário.</li>
+                <li>Gerar outro crachá troca os dados do crachá que já está na tela (continua existindo só um).</li>
+            </ul>
+
+            <h3>Dicas</h3>
+            <ul>
+                <li>Para impedir o recarregamento: <code>evento.preventDefault()</code> no evento <code>submit</code> do formulário.</li>
+                <li>O que foi digitado fica em <code>campo.value</code>. Use <code>.trim()</code> para tirar os espaços do começo e do fim.</li>
+                <li>Para trocar a imagem, mude o <code>src</code> dela: <code>imagem.src = link</code>.</li>
+                <li>Para mostrar o crachá: <code>cracha.classList.remove('oculto')</code>.</li>
+                <li>Links de foto para testar:
+                    <code>https://i.pravatar.cc/300?img=47</code> e
+                    <code>https://i.pravatar.cc/300?img=12</code>
+                </li>
+            </ul>
+
+            <h3>Checklist</h3>
+            <ul>
+                <li>Ao abrir a página, o crachá não aparece.</li>
+                <li>Enviar com algum campo vazio mostra um aviso e o crachá continua escondido.</li>
+                <li>Enviar com tudo preenchido mostra o crachá com a foto, o nome e o cargo digitados.</li>
+                <li>A página não recarrega ao enviar.</li>
+                <li>Os campos ficam vazios depois de gerar o crachá.</li>
+                <li>Gerar um segundo crachá troca os dados, sem criar outro.</li>
+                <li>Nenhum erro aparece no console (F12 → Console).</li>
+            </ul>
+
+            <h3>Desafios extras</h3>
+            <ul>
+                <li>Mostre o nome em letras maiúsculas no crachá (pesquise <code>toUpperCase()</code>).</li>
+                <li>Troque o campo de cargo por um <code>&lt;select&gt;</code> com alguns cargos para escolher.</li>
+                <li>Crie um botão "Esconder crachá" que coloca a classe <code>oculto</code> de volta (<code>classList.add</code>).</li>
+                <li>Em vez do link, deixe o usuário escolher uma foto do computador com <code>&lt;input type="file"&gt;</code> (pesquise <code>URL.createObjectURL</code>).</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="atividade1.js"></script>
+</body>
+</html>

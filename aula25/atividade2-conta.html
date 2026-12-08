@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 2 - Conta do Restaurante</title>
+
+    <style>
+        /* ---------- PÁGINA ---------- */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4efe6;
+            color: #2d2a26;
+        }
+
+        .cena {
+            width: 560px;
+            max-width: 92vw;
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        .titulo {
+            margin: 0 0 24px;
+            font-size: 2rem;
+        }
+
+        /* ---------- CONTA (parece uma comanda de papel) ---------- */
+        .conta {
+            width: 360px;
+            max-width: 90vw;
+            margin: 0 auto;
+            padding: 24px 28px;
+            background-color: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            text-align: left;
+        }
+
+        .conta-titulo {
+            margin: 0 0 4px;
+            text-align: center;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        .conta-subtitulo {
+            margin: 0 0 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #8a8378;
+        }
+
+        /* ---------- LINHA DA CONTA (nome à esquerda, valor à direita) ---------- */
+        .linha {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .rotulo {
+            font-weight: bold;
+        }
+
+        .campo {
+            width: 130px;
+            padding: 8px 10px;
+            border: 2px solid #d8d0c4;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: right;
+            outline: none;
+        }
+
+        /* borda colorida quando o input está selecionado */
+        .campo:focus {
+            border-color: #c0632b;
+        }
+
+        /* ---------- LINHA TRACEJADA ---------- */
+        .separador {
+            margin: 18px 0;
+            border: none;
+            border-top: 2px dashed #d8d0c4;
+        }
+
+        /* ---------- CAMPOS CALCULADOS (só leitura) ---------- */
+        .campo-resultado {
+            width: 130px;
+            padding: 8px 10px;
+            border: none;
+            background-color: #f7f3ec;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: right;
+            color: #2d2a26;
+        }
+
+        /* linha do total em destaque */
+        .linha-total .rotulo {
+            font-size: 1.2rem;
+        }
+
+        .linha-total .campo-resultado {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background-color: #c0632b;
+            color: #ffffff;
+        }
+
+        /* ---------- ENUNCIADO ---------- */
+        .enunciado {
+            margin-top: 36px;
+            padding: 20px 24px;
+            text-align: left;
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            line-height: 1.5;
+        }
+
+        .enunciado h2 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .enunciado h3 {
+            margin: 16px 0 4px;
+            font-size: 1rem;
+        }
+
+        .enunciado ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .enunciado code {
+            background-color: #f1ede6;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="cena">
+        <h1 class="titulo">🍽️ Conta do Restaurante</h1>
+
+        <form id="formConta" class="conta">
+            <h2 class="conta-titulo">COMANDA</h2>
+            <p class="conta-subtitulo">Mesa 07</p>
+
+            <!-- campos que o cliente preenche -->
+            <label class="linha">
+                <span class="rotulo">Entrada</span>
+                <input id="campoEntrada" class="campo" type="number" min="0" step="0.01" placeholder="0.00">
+            </label>
+
+            <label class="linha">
+                <span class="rotulo">Prato principal</span>
+                <input id="campoPrato" class="campo" type="number" min="0" step="0.01" placeholder="0.00">
+            </label>
+
+            <label class="linha">
+                <span class="rotulo">Bebidas</span>
+                <input id="campoBebidas" class="campo" type="number" min="0" step="0.01" placeholder="0.00">
+            </label>
+
+            <label class="linha">
+                <span class="rotulo">Sobremesa</span>
+                <input id="campoSobremesa" class="campo" type="number" min="0" step="0.01" placeholder="0.00">
+            </label>
+
+            <hr class="separador">
+
+            <!-- campos CALCULADOS: readonly = o usuário não consegue digitar neles -->
+            <label class="linha">
+                <span class="rotulo">Subtotal</span>
+                <input id="campoSubtotal" class="campo-resultado" type="text" value="R$ 0.00" readonly>
+            </label>
+
+            <label class="linha">
+                <span class="rotulo">Serviço (10%)</span>
+                <input id="campoServico" class="campo-resultado" type="text" value="R$ 0.00" readonly>
+            </label>
+
+            <label class="linha linha-total">
+                <span class="rotulo">Total</span>
+                <input id="campoTotal" class="campo-resultado" type="text" value="R$ 0.00" readonly>
+            </label>
+        </form>
+
+        <!-- ENUNCIADO DA ATIVIDADE -->
+        <section class="enunciado">
+            <h2>📋 Atividade 2 - Conta do Restaurante</h2>
+            <p>
+                Faça a conta se calcular <strong>sozinha</strong>: enquanto o usuário digita os valores
+                dos pedidos, o subtotal, o serviço de 10% e o total devem ser atualizados na hora,
+                sem nenhum botão.
+            </p>
+
+            <h3>Elementos da página</h3>
+            <ul>
+                <li><code>#campoEntrada</code>, <code>#campoPrato</code>, <code>#campoBebidas</code> e <code>#campoSobremesa</code>: os valores dos pedidos</li>
+                <li><code>#campoSubtotal</code>: soma dos quatro pedidos</li>
+                <li><code>#campoServico</code>: 10% do subtotal</li>
+                <li><code>#campoTotal</code>: subtotal + serviço</li>
+            </ul>
+
+            <h3>Regras</h3>
+            <ul>
+                <li>Os resultados mudam a cada número digitado ou apagado em qualquer um dos quatro campos.</li>
+                <li>Campo vazio vale <strong>0</strong> na conta.</li>
+                <li><strong>Subtotal</strong> = entrada + prato principal + bebidas + sobremesa.</li>
+                <li><strong>Serviço</strong> = 10% do subtotal.</li>
+                <li><strong>Total</strong> = subtotal + serviço.</li>
+                <li>Os resultados aparecem no formato <code>R$ 0.00</code> (sempre com 2 casas decimais).</li>
+            </ul>
+
+            <h3>Dicas</h3>
+            <ul>
+                <li>O evento <code>input</code> acontece a cada tecla digitada no campo: <code>campo.addEventListener('input', calcularConta)</code>.</li>
+                <li>Crie <strong>uma única função</strong> <code>calcularConta()</code> e use ela nos quatro campos.</li>
+                <li>O <code>value</code> de um input é sempre <strong>texto</strong>. Para somar, transforme em número com <code>Number(campo.value)</code>. Sem isso, <code>"10" + "5"</code> vira <code>"105"</code>!</li>
+                <li><code>Number('')</code> dá <code>0</code>, então campo vazio já entra como zero.</li>
+                <li>10% de um valor é o mesmo que <code>valor * 0.10</code>.</li>
+                <li>Para mostrar 2 casas decimais: <code>valor.toFixed(2)</code>. Para colocar no campo: <code>campoTotal.value = `R$ ${total.toFixed(2)}`</code>.</li>
+            </ul>
+
+            <h3>Checklist</h3>
+            <ul>
+                <li>Ao abrir a página, os três resultados mostram <code>R$ 0.00</code>.</li>
+                <li>Digitar 20 em "Entrada" mostra subtotal <code>R$ 20.00</code>, serviço <code>R$ 2.00</code> e total <code>R$ 22.00</code>, sem clicar em nada.</li>
+                <li>Com entrada 20, prato 45.50, bebidas 12 e sobremesa 15: subtotal <code>R$ 92.50</code>, serviço <code>R$ 9.25</code> e total <code>R$ 101.75</code>.</li>
+                <li>Apagar um valor recalcula a conta na hora.</li>
+                <li>Os valores são somados, e não "grudados" como texto.</li>
+                <li>Nenhum erro aparece no console (F12 → Console).</li>
+            </ul>
+
+            <h3>Desafios extras</h3>
+            <ul>
+                <li>Crie um campo "Número de pessoas" e mostre quanto cada pessoa vai pagar.</li>
+                <li>Coloque um <code>&lt;input type="checkbox"&gt;</code> "Pagar serviço?": desmarcado, o serviço fica <code>R$ 0.00</code> (pesquise a propriedade <code>checked</code>).</li>
+                <li>Mostre os valores no formato brasileiro, como <code>R$ 101,75</code> (pesquise <code>toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })</code>).</li>
+                <li>Em vez de colocar o evento em cada campo, coloque um único <code>addEventListener('input', ...)</code> no formulário <code>#formConta</code>.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="atividade2.js"></script>
+</body>
+</html>
