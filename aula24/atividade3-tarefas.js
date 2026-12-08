@@ -47,6 +47,7 @@ function adicionarTarefa(texto) {
     // DESAFIO EXTRA 2 - remover a tarefa da tela e do array
     botaoRemover.addEventListener('click', () => {
         item.remove()
+        //o método remove() remove o elemento do DOM, mas não do array de tarefas
         // filter: fica com todas as tarefas MENOS a que foi removida
         tarefas = tarefas.filter((tarefa) => tarefa !== texto)
         atualizarContador()
@@ -65,7 +66,7 @@ formTarefa.addEventListener('submit', (evento) => {
 
     // trim() tira os espaços do começo e do fim: '   ' vira ''
     const texto = campoTarefa.value.trim()
-
+    //o método trim() remove os espaços do começo e do fim da string, então se o usuário digitar apenas espaços, o resultado será uma string vazia
     // tarefa vazia: mostra o aviso e para por aqui (return)
     if (texto === '') {
         aviso.innerHTML = 'Digite uma tarefa antes de adicionar.'
