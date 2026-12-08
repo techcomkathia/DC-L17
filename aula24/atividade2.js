@@ -15,4 +15,5 @@ btnVerde.addEventListener('click', ()=> trocarCor('green'))
 btnAzul.addEventListener('click', ()=> trocarCor('blue'))
 
 
-lousa.addEventListener('mouseOver', ()=> trocarCor('black') )
+// o nome do evento é tudo minúsculo: 'mouseover' (com 'mouseOver' nada acontece)
+lousa.addEventListener('mouseover', ()=> trocarCor('black') )
