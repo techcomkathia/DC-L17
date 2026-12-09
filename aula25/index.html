@@ -12,15 +12,42 @@
          <input type="text" name="nome" id="nome" placeholder="Digite seu nome">
          <input type="password" name="senha" id="senha" placeholder="Digite sua senha">
          <button type="submit">Entrar</button>
+
+
+
     </form>
 
     <p id='texto'></p>
+
+    <input type="text" name="nome" id="nomeExemplo" placeholder="Digite seu nome">
+
+
+    <form action="" id='testeSelecao'>
+        <label for="">Curso</label>
+        <input type='checkbox' value= 'JS' name='curso' id='JS'>
+        <label for="noite">JS</label>
+        <input type='checkbox' value= 'REACT' name='curso' id= 'REACT'>
+        <label for="manha">REACT</label>
+
+        <!-- lista do option -->
+        <select id="listaTurnos">
+            <option value="manha">Manhã</option>
+            <option value="tarde">Tarde</option>
+            <option value="noite">Noite</option> 
+        </select>
+
+        <button type="submit">Selecionar</button>
+
+    </form>
+
 
     <script>
         // captar o formulário
         const formulario = document.getElementById('login');
         const senha = document.getElementById('senha');
         const texto = document.getElementById('texto');
+
+        const nomeExemplo = document.getElementById('nomeExemplo')
 
         // verificar se a senha é 123
         // evitar que a página seja recarregada com o envio do formulário
@@ -40,6 +67,35 @@
             
         });
 
+
+        nomeExemplo.addEventListener('change', (evento) => {
+
+            let textoDigitado = evento.target.value;
+            //target representa o elemento que sofreu o evento, nesse caso o input que tem o atributo value
+            texto.innerHTML = textoDigitado
+            
+        })
+
+    </script>
+
+    <script>
+        
+        const formularioSelecao = document.getElementById('testeSelecao');
+        const cursos = document.getElementsByName('curso');
+        const listaTurnos = document.getElementById('listaTurnos');
+
+        formularioSelecao.addEventListener('submit', (evento) => {
+            //verificar se o evento foi disparado por um input do tipo radio
+            evento.preventDefault();
+            console.log(cursos);
+            console.log(cursos[0].checked, cursos[0].value) 
+            console.log(cursos[1].checked,  cursos[1].value)
+
+            console.log(listaTurnos.value)
+
+        });
+
+        
     </script>
     
 </body>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 3 - Monte sua Pizza</title>
+
+    <style>
+        /* ---------- PÁGINA ---------- */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #fbeee0;
+            color: #2d2a26;
+        }
+
+        .cena {
+            width: 560px;
+            max-width: 92vw;
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        .titulo {
+            margin: 0 0 24px;
+            font-size: 2rem;
+        }
+
+        /* ---------- CARTÃO DO PEDIDO ---------- */
+        .pedido {
+            width: 380px;
+            max-width: 90vw;
+            margin: 0 auto;
+            padding: 24px 28px;
+            background-color: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            text-align: left;
+        }
+
+        .pedido-titulo {
+            margin: 0 0 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        /* ---------- GRUPOS DE OPÇÕES (fieldset) ---------- */
+        .grupo {
+            margin: 0 0 16px;
+            padding: 12px 16px;
+            border: 2px solid #ecdcc8;
+            border-radius: 10px;
+        }
+
+        .grupo-titulo {
+            padding: 0 6px;
+            font-weight: bold;
+        }
+
+        /* cada opção de radio ou checkbox */
+        .opcao {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0;
+            cursor: pointer;
+        }
+
+        /* deixa a bolinha e a caixinha da cor do tema */
+        .opcao input {
+            width: 18px;
+            height: 18px;
+            accent-color: #c0392b;
+            cursor: pointer;
+        }
+
+        .preco {
+            margin-left: auto;          /* empurra o preço para a direita */
+            font-size: 0.9rem;
+            color: #8a8378;
+        }
+
+        /* ---------- SELECT ---------- */
+        .seletor {
+            width: 100%;
+            padding: 8px 10px;
+            border: 2px solid #ecdcc8;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: #ffffff;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .seletor:focus {
+            border-color: #c0392b;
+        }
+
+        /* ---------- LINHA TRACEJADA ---------- */
+        .separador {
+            margin: 18px 0;
+            border: none;
+            border-top: 2px dashed #ecdcc8;
+        }
+
+        /* ---------- LINHAS DO RESUMO (nome à esquerda, valor à direita) ---------- */
+        .linha {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .rotulo {
+            font-weight: bold;
+        }
+
+        /* campos calculados (só leitura) */
+        .campo-resultado {
+            width: 130px;
+            padding: 8px 10px;
+            border: none;
+            background-color: #f7f3ec;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: right;
+            color: #2d2a26;
+        }
+
+        /* linha do total em destaque */
+        .linha-total .rotulo {
+            font-size: 1.2rem;
+        }
+
+        .linha-total .campo-resultado {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background-color: #c0392b;
+            color: #ffffff;
+        }
+
+        /* ---------- BOTÃO ---------- */
+        .botao {
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fff;
+            background-color: #c0392b;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .botao:hover {
+            opacity: 0.85;
+        }
+
+        .botao:active {
+            transform: scale(0.97);
+        }
+
+        /* ---------- MENSAGEM DE CONFIRMAÇÃO ---------- */
+        .mensagem {
+            min-height: 22px;
+            margin: 12px 0 0;
+            text-align: center;
+            font-weight: bold;
+            color: #2f8f6b;             /* verde */
+        }
+
+        /* ---------- ENUNCIADO ---------- */
+        .enunciado {
+            margin-top: 36px;
+            padding: 20px 24px;
+            text-align: left;
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            line-height: 1.5;
+        }
+
+        .enunciado h2 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .enunciado h3 {
+            margin: 16px 0 4px;
+            font-size: 1rem;
+        }
+
+        .enunciado ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .enunciado table {
+            border-collapse: collapse;
+            margin: 6px 0;
+        }
+
+        .enunciado td,
+        .enunciado th {
+            padding: 4px 10px;
+            border: 1px solid #ecdcc8;
+            text-align: left;
+        }
+
+        .enunciado code {
+            background-color: #f1ede6;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="cena">
+        <h1 class="titulo">🍕 Monte sua Pizza</h1>
+
+        <form id="formPizza" class="pedido">
+            <h2 class="pedido-titulo">SEU PEDIDO</h2>
+
+            <!-- SELECT: escolhe UMA opção numa lista -->
+            <!-- o value de cada opção é o PREÇO do tamanho -->
+            <fieldset class="grupo">
+                <legend class="grupo-titulo">Tamanho</legend>
+                <select id="selectTamanho" class="seletor" required>
+                    <option value="">Escolha o tamanho</option>
+                    <option value="30">Pequena (4 fatias) - R$ 30.00</option>
+                    <option value="40">Média (6 fatias) - R$ 40.00</option>
+                    <option value="50">Grande (8 fatias) - R$ 50.00</option>
+                </select>
+            </fieldset>
+
+            <!-- RADIO: escolhe UMA opção. Todos têm o mesmo name, por isso só um fica marcado -->
+            <!-- o value de cada radio é o PREÇO da borda -->
+            <fieldset class="grupo">
+                <legend class="grupo-titulo">Borda</legend>
+
+                <label class="opcao">
+                    <input type="radio" name="borda" value="0" checked>
+                    Sem borda
+                    <span class="preco">R$ 0.00</span>
+                </label>
+
+                <label class="opcao">
+                    <input type="radio" name="borda" value="5">
+                    Catupiry
+                    <span class="preco">R$ 5.00</span>
+                </label>
+
+                <label class="opcao">
+                    <input type="radio" name="borda" value="6.50">
+                    Cheddar
+                    <span class="preco">R$ 6.50</span>
+                </label>
+            </fieldset>
+
+            <!-- CHECKBOX: pode marcar VÁRIAS opções (ou nenhuma) -->
+            <!-- o value de cada checkbox é o PREÇO do adicional -->
+            <fieldset class="grupo">
+                <legend class="grupo-titulo">Adicionais</legend>
+
+                <label class="opcao">
+                    <input type="checkbox" class="adicional" value="4">
+                    Bacon
+                    <span class="preco">R$ 4.00</span>
+                </label>
+
+                <label class="opcao">
+                    <input type="checkbox" class="adicional" value="4">
+                    Calabresa
+                    <span class="preco">R$ 4.00</span>
+                </label>
+
+                <label class="opcao">
+                    <input type="checkbox" class="adicional" value="2">
+                    Milho
+                    <span class="preco">R$ 2.00</span>
+                </label>
+
+                <label class="opcao">
+                    <input type="checkbox" class="adicional" value="2">
+                    Azeitona
+                    <span class="preco">R$ 2.00</span>
+                </label>
+            </fieldset>
+
+            <hr class="separador">
+
+            <!-- campos CALCULADOS: readonly = o usuário não consegue digitar neles -->
+            <label class="linha">
+                <span class="rotulo">Tamanho</span>
+                <input id="campoTamanho" class="campo-resultado" type="text" value="R$ 0.00" readonly>
+            </label>
+
+            <label class="linha">
+                <span class="rotulo">Borda</span>
+                <input id="campoBorda" class="campo-resultado" type="text" value="R$ 0.00" readonly>
+            </label>
+
+            <label class="linha">
+                <span class="rotulo">Adicionais</span>
+                <input id="campoAdicionais" class="campo-resultado" type="text" value="R$ 0.00" readonly>
+            </label>
+
+            <label class="linha linha-total">
+                <span class="rotulo">Total</span>
+                <input id="campoTotal" class="campo-resultado" type="text" value="R$ 0.00" readonly>
+            </label>
+
+            <button class="botao" type="submit">Fazer pedido</button>
+
+            <!-- mensagem de confirmação: começa vazia -->
+            <p id="mensagem" class="mensagem"></p>
+        </form>
+
+        <!-- ENUNCIADO DA ATIVIDADE -->
+        <section class="enunciado">
+            <h2>📋 Atividade 3 - Monte sua Pizza</h2>
+            <p>
+                Faça o preço da pizza se calcular <strong>sozinho</strong>: a cada opção escolhida
+                no <strong>select</strong>, nos <strong>radios</strong> ou nos <strong>checkboxes</strong>,
+                o resumo e o total devem ser atualizados na hora.
+            </p>
+
+            <h3>Elementos da página</h3>
+            <ul>
+                <li><code>#formPizza</code>: o formulário</li>
+                <li><code>#selectTamanho</code>: o select com os tamanhos</li>
+                <li><code>input[name="borda"]</code>: os três radios da borda</li>
+                <li><code>.adicional</code>: os quatro checkboxes de adicionais</li>
+                <li><code>#campoTamanho</code>, <code>#campoBorda</code>, <code>#campoAdicionais</code> e <code>#campoTotal</code>: os campos do resumo</li>
+                <li><code>#mensagem</code>: parágrafo para a confirmação do pedido (começa vazio)</li>
+            </ul>
+
+            <h3>Como ler cada tipo de campo</h3>
+            <table>
+                <tr>
+                    <th>Campo</th>
+                    <th>Como pegar o valor</th>
+                </tr>
+                <tr>
+                    <td>select</td>
+                    <td><code>selectTamanho.value</code> (o value da opção escolhida)</td>
+                </tr>
+                <tr>
+                    <td>radio</td>
+                    <td><code>document.querySelector('input[name="borda"]:checked').value</code></td>
+                </tr>
+                <tr>
+                    <td>checkbox</td>
+                    <td><code>checkbox.checked</code> (<code>true</code> se está marcado) e <code>checkbox.value</code></td>
+                </tr>
+            </table>
+            <p>Em todos eles, o <code>value</code> é o <strong>preço</strong> da opção.</p>
+
+            <h3>Regras</h3>
+            <ul>
+                <li>Os valores do resumo mudam assim que qualquer opção é escolhida, marcada ou desmarcada.</li>
+                <li><strong>Tamanho</strong> = preço do tamanho escolhido. Sem tamanho escolhido, vale <strong>0</strong>.</li>
+                <li><strong>Borda</strong> = preço da borda escolhida.</li>
+                <li><strong>Adicionais</strong> = soma dos preços de todos os adicionais <strong>marcados</strong>.</li>
+                <li><strong>Total</strong> = tamanho + borda + adicionais.</li>
+                <li>Os resultados aparecem no formato <code>R$ 0.00</code> (sempre com 2 casas decimais).</li>
+                <li>Ao clicar em "Fazer pedido", mostre em <code>#mensagem</code>: <code>Pedido confirmado! Total: R$ 0.00</code> (com o total certo). Depois limpe o formulário e volte o resumo para <code>R$ 0.00</code>.</li>
+                <li>Sem tamanho escolhido, o pedido não pode ser feito.</li>
+            </ul>
+
+            <h3>Dicas</h3>
+            <ul>
+                <li>O evento <code>change</code> acontece quando uma opção do select é escolhida e quando um radio ou checkbox é marcado/desmarcado.</li>
+                <li>Crie <strong>uma única função</strong> <code>calcularPedido()</code>. Colocando o evento no <strong>formulário</strong>, ele vale para todos os campos de dentro: <code>formPizza.addEventListener('change', calcularPedido)</code>.</li>
+                <li>Para pegar <strong>todos</strong> os checkboxes de uma vez: <code>document.querySelectorAll('.adicional')</code>. Depois, use <code>forEach</code> e some só os que estão com <code>checked</code>.</li>
+                <li>O <code>value</code> é sempre <strong>texto</strong>: use <code>Number()</code> antes de somar. <code>Number('')</code> dá <code>0</code>.</li>
+                <li>O select tem o atributo <code>required</code>: o próprio navegador já impede o envio sem tamanho escolhido.</li>
+                <li>O <code>formPizza.reset()</code> limpa os campos, mas <strong>não</strong> dispara o <code>change</code>. Chame a <code>calcularPedido()</code> de novo depois dele.</li>
+            </ul>
+
+            <h3>Checklist</h3>
+            <ul>
+                <li>Ao abrir a página, o resumo mostra <code>R$ 0.00</code> em tudo.</li>
+                <li>Escolher "Média" mostra tamanho <code>R$ 40.00</code> e total <code>R$ 40.00</code>.</li>
+                <li>Com Média, borda Cheddar, Bacon e Milho: borda <code>R$ 6.50</code>, adicionais <code>R$ 6.00</code> e total <code>R$ 52.50</code>.</li>
+                <li>Desmarcar um adicional diminui o total na hora.</li>
+                <li>Clicar em "Fazer pedido" sem tamanho não confirma o pedido.</li>
+                <li>Depois de confirmar, a mensagem aparece e o formulário volta ao começo ("Sem borda" marcado e tudo <code>R$ 0.00</code>).</li>
+                <li>Nenhum erro aparece no console (F12 → Console).</li>
+            </ul>
+
+            <h3>Desafios extras</h3>
+            <ul>
+                <li>Mostre o nome do tamanho na mensagem: <code>Pedido confirmado! Pizza Média (6 fatias)...</code> (pesquise <code>selectTamanho.options[selectTamanho.selectedIndex].textContent</code>).</li>
+                <li>Mostre também quantos adicionais foram escolhidos.</li>
+                <li>Limite a 3 adicionais: ao marcar o terceiro, os outros ficam desabilitados (pesquise a propriedade <code>disabled</code>).</li>
+                <li>Quando o cliente começar um novo pedido (mudar qualquer opção), apague a mensagem de confirmação.</li>
+                <li>Mostre os valores no formato brasileiro, como <code>R$ 52,50</code> (pesquise <code>toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })</code>).</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="atividade3.js"></script>
+</body>
+</html>
