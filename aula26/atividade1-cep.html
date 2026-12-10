@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 1 - Busca de CEP</title>
+
+    <style>
+        /* ---------- PÁGINA ---------- */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #e9f1ee;
+            color: #2d2a26;
+        }
+
+        .cena {
+            width: 560px;
+            max-width: 92vw;
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        .titulo {
+            margin: 0 0 24px;
+            font-size: 2rem;
+        }
+
+        /* ---------- CAIXA DA BUSCA ---------- */
+        .caixa {
+            padding: 24px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            text-align: left;
+        }
+
+        .rotulo {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        /* ---------- FORMULÁRIO (campo + botão lado a lado) ---------- */
+        .formulario {
+            display: flex;
+            gap: 10px;
+        }
+
+        .campo {
+            flex: 1;                 /* o input ocupa todo o espaço que sobrar */
+            padding: 12px 14px;
+            border: 2px solid #c9d6d0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            outline: none;
+        }
+
+        /* borda colorida quando o input está selecionado */
+        .campo:focus {
+            border-color: #2f8f6b;
+        }
+
+        /* borda vermelha quando o formato está errado (só depois que a pessoa mexeu no campo) */
+        .campo:user-invalid {
+            border-color: #c0392b;
+        }
+
+        .botao {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fff;
+            background-color: #2f8f6b;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .botao:hover {
+            opacity: 0.85;
+        }
+
+        .botao:active {
+            transform: scale(0.95);
+        }
+
+        /* ---------- AVISO (carregando / erro) ---------- */
+        .aviso {
+            min-height: 22px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+            color: #7a746b;
+        }
+
+        /* ---------- RESULTADO (só leitura) ---------- */
+        .resultado {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: none;
+            border-radius: 10px;
+            background-color: #f1f6f4;
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #2d2a26;
+            resize: none;            /* não deixa a pessoa esticar a caixa */
+        }
+
+        /* ---------- ENUNCIADO ---------- */
+        .enunciado {
+            margin-top: 36px;
+            padding: 20px 24px;
+            text-align: left;
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            line-height: 1.5;
+        }
+
+        .enunciado h2 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .enunciado h3 {
+            margin: 16px 0 4px;
+            font-size: 1rem;
+        }
+
+        .enunciado ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .enunciado pre {
+            margin: 6px 0;
+            padding: 10px 14px;
+            background-color: #f1ede6;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+        }
+
+        .enunciado code {
+            background-color: #f1ede6;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        .enunciado pre code {
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="cena">
+        <h1 class="titulo">📮 Busca de CEP</h1>
+
+        <div class="caixa">
+            <label for="campoCep" class="rotulo">CEP (só números)</label>
+
+            <!-- o formulário valida o CEP sozinho antes de deixar pesquisar:
+                 required  = não pode ficar vazio
+                 minlength e maxlength = exatamente 8 caracteres
+                 pattern   = só números, 8 dígitos (o formato que a API espera) -->
+            <form id="formCep" class="formulario">
+                <input id="campoCep" class="campo" type="text"
+                       required minlength="8" maxlength="8"
+                       pattern="[0-9]{8}"
+                       title="Digite os 8 números do CEP, sem traço. Ex.: 01001000"
+                       placeholder="01001000"
+                       inputmode="numeric">
+                <button class="botao" type="submit">Pesquisar</button>
+            </form>
+
+            <!-- parágrafo de avisos: "Buscando...", "CEP não encontrado"... começa vazio -->
+            <p id="aviso" class="aviso"></p>
+
+            <label for="campoEndereco" class="rotulo">Endereço</label>
+            <!-- textarea readonly: o usuário não digita aqui, só o JavaScript escreve -->
+            <textarea id="campoEndereco" class="resultado" rows="3" readonly></textarea>
+        </div>
+
+        <!-- ENUNCIADO DA ATIVIDADE -->
+        <section class="enunciado">
+            <h2>📋 Atividade 1 - Busca de CEP</h2>
+            <p>
+                Use a API do <strong>ViaCEP</strong> para buscar o endereço de um CEP.
+                O usuário digita o CEP, clica em "Pesquisar" e o endereço completo aparece no campo abaixo.
+            </p>
+
+            <h3>Elementos da página</h3>
+            <ul>
+                <li><code>#formCep</code>: o formulário (já valida o formato do CEP sozinho)</li>
+                <li><code>#campoCep</code>: o campo onde o CEP é digitado</li>
+                <li><code>#aviso</code>: parágrafo para os avisos (começa vazio)</li>
+                <li><code>#campoEndereco</code>: onde o endereço aparece</li>
+            </ul>
+
+            <h3>A API</h3>
+            <p>O endereço da API leva o CEP no meio:</p>
+            <pre><code>https://viacep.com.br/ws/01001000/json/</code></pre>
+            <p>Abra esse link no navegador para ver a resposta. Ela é um <strong>objeto</strong>:</p>
+            <pre><code>{
+  "cep": "01001-000",
+  "logradouro": "Praça da Sé",
+  "complemento": "lado ímpar",
+  "bairro": "Sé",
+  "localidade": "São Paulo",
+  "uf": "SP",
+  ...
+}</code></pre>
+            <p>Quando o CEP tem 8 números mas não existe (ex.: <code>99999999</code>), a resposta é:</p>
+            <pre><code>{ "erro": "true" }</code></pre>
+
+            <h3>Regras</h3>
+            <ul>
+                <li>Ao clicar em "Pesquisar" (ou apertar Enter), busque o CEP digitado na API.</li>
+                <li>Enquanto a resposta não chega, mostre <code>Buscando...</code> no aviso.</li>
+                <li>Mostre o endereço no formato: <code>Praça da Sé, Sé, São Paulo - SP, CEP 01001-000</code>.</li>
+                <li>Se o CEP não existir, mostre <code>CEP não encontrado.</code> no aviso e deixe o endereço vazio.</li>
+                <li>Quando o endereço aparecer, o aviso deve sumir.</li>
+            </ul>
+
+            <h3>Dicas</h3>
+            <ul>
+                <li>O formulário já tem <code>required</code>, <code>minlength</code>, <code>maxlength</code> e <code>pattern</code>: o evento <code>submit</code> só acontece se o CEP tiver exatamente 8 números.</li>
+                <li>Não esqueça do <code>evento.preventDefault()</code>!</li>
+                <li>Monte o endereço da API com template string: <code>`https://viacep.com.br/ws/${cep}/json/`</code>.</li>
+                <li>Use <code>fetch()</code> para chamar a API e <code>.json()</code> para transformar a resposta em objeto. Os dois demoram um pouco: use <code>await</code> e coloque <code>async</code> antes da função.</li>
+                <li>Para saber se o CEP não existe: <code>if (dados.erro)</code>.</li>
+            </ul>
+
+            <h3>Checklist</h3>
+            <ul>
+                <li>Pesquisar com o campo vazio, com 5 números ou com letras não chama a API (o navegador avisa).</li>
+                <li>Pesquisar <code>01001000</code> mostra <code>Praça da Sé, Sé, São Paulo - SP, CEP 01001-000</code>.</li>
+                <li>Pesquisar <code>99999999</code> mostra <code>CEP não encontrado.</code></li>
+                <li>Apertar Enter no campo também pesquisa.</li>
+                <li>A página não recarrega ao pesquisar.</li>
+                <li>Nenhum erro aparece no console (F12 → Console).</li>
+            </ul>
+
+            <h3>Desafios extras</h3>
+            <ul>
+                <li>Se a internet cair (ou a API estiver fora do ar), mostre <code>Não foi possível buscar o CEP. Tente novamente.</code> (pesquise <code>try</code> / <code>catch</code>). Para testar: F12 → Network → Offline.</li>
+                <li>Inclua o complemento no endereço só quando ele não estiver vazio.</li>
+                <li>Mostre também o DDD da cidade (<code>dados.ddd</code>).</li>
+                <li>Aceite o CEP com traço (<code>01001-000</code>): mude o <code>pattern</code> e o <code>maxlength</code>, e tire o traço no JavaScript antes de chamar a API (pesquise <code>replace</code>).</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="atividade1.js"></script>
+</body>
+</html>
