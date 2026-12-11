@@ -174,11 +174,7 @@
                  pattern   = só números, 8 dígitos (o formato que a API espera) -->
             <form id="formCep" class="formulario">
                 <input id="campoCep" class="campo" type="text"
-                       required minlength="8" maxlength="8"
-                       pattern="[0-9]{8}"
-                       title="Digite os 8 números do CEP, sem traço. Ex.: 01001000"
-                       placeholder="01001000"
-                       inputmode="numeric">
+                       >
                 <button class="botao" type="submit">Pesquisar</button>
             </form>
 
@@ -187,7 +183,7 @@
 
             <label for="campoEndereco" class="rotulo">Endereço</label>
             <!-- textarea readonly: o usuário não digita aqui, só o JavaScript escreve -->
-            <textarea id="campoEndereco" class="resultado" rows="3" readonly></textarea>
+            <textarea id="campoEndereco" class="resultado" rows="5" readonly></textarea>
         </div>
 
         <!-- ENUNCIADO DA ATIVIDADE -->
