@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 1 - Card de produto</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 16px;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #edf2f0;
+            color: #252b29;
+        }
+
+        .pagina {
+            width: 760px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .titulo {
+            margin: 0 0 24px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .loja {
+            display: grid;
+            justify-items: center;
+            gap: 16px;
+            padding: 24px;
+            background-color: #ffffff;
+            border: 1px solid #d8e0dc;
+            border-radius: 12px;
+        }
+
+        .botao {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 7px;
+            background-color: #236b55;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .botao:hover {
+            background-color: #194f3e;
+        }
+
+        .aviso {
+            min-height: 24px;
+            margin: 0;
+            color: #56635e;
+        }
+
+        .formulario-produto {
+            display: flex;
+            width: 360px;
+            max-width: 100%;
+            gap: 10px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .campo-id {
+            min-width: 0;
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #aebdb6;
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        .campo-id:focus {
+            outline: 2px solid #236b55;
+            outline-offset: 2px;
+        }
+
+        .card-produto {
+            width: 360px;
+            max-width: 100%;
+            min-height: 460px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border: 1px solid #d8e0dc;
+            border-radius: 8px;
+            background-color: #ffffff;
+        }
+
+        .card-produto[hidden] {
+            display: none;
+        }
+
+        .imagem-produto,
+        .imagem-vazia {
+            width: 100%;
+            height: 190px;
+            margin-bottom: 16px;
+        }
+
+        .imagem-produto {
+            object-fit: contain;
+        }
+
+        .imagem-vazia {
+            display: grid;
+            place-items: center;
+            background-color: #f0f3f1;
+            color: #68746e;
+        }
+
+        .categoria {
+            margin: 0 0 8px;
+            color: #236b55;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .nome-produto {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+            line-height: 1.35;
+        }
+
+        .descricao {
+            margin: 0 0 16px;
+            color: #56635e;
+            line-height: 1.5;
+        }
+
+        .rodape-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid #e3e8e5;
+        }
+
+        .preco {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .avaliacao {
+            margin: 0;
+            color: #56635e;
+            font-size: 0.9rem;
+            text-align: right;
+        }
+
+        .enunciado {
+            margin-top: 28px;
+            padding: 22px 24px;
+            border-top: 3px solid #236b55;
+            background-color: #ffffff;
+            line-height: 1.55;
+        }
+
+        .enunciado h2 {
+            margin: 0 0 8px;
+            font-size: 1.25rem;
+        }
+
+        .enunciado h3 {
+            margin: 18px 0 5px;
+            font-size: 1rem;
+        }
+
+        .enunciado ul {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .enunciado pre {
+            overflow-x: auto;
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 6px;
+            background-color: #f0f3f1;
+            font-size: 0.9rem;
+        }
+
+        .enunciado code {
+            padding: 1px 5px;
+            border-radius: 4px;
+            background-color: #f0f3f1;
+        }
+
+        .enunciado pre code {
+            padding: 0;
+        }
+
+        @media (max-width: 480px) {
+            .loja {
+                padding: 16px;
+            }
+
+            .enunciado {
+                padding: 18px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="pagina">
+        <h1 class="titulo">Card de produto</h1>
+
+        <section class="loja" aria-label="Demonstração do produto">
+            <form id="formProduto" class="formulario-produto">
+                <label for="campoId" class="sr-only">ID do produto</label>
+                <input id="campoId" class="campo-id" type="number" min="1" step="1" required placeholder="Digite o ID do produto">
+                <button id="botaoCarregar" class="botao" type="submit">Mostrar produto</button>
+            </form>
+            <p id="aviso" class="aviso" aria-live="polite"></p>
+
+            <!-- Este é o esqueleto do card. O JavaScript preencherá os campos. -->
+            <article id="cardProduto" class="card-produto" hidden>
+                <div id="imagemVazia" class="imagem-vazia">A imagem do produto aparecerá aqui</div>
+                <img id="imagemProduto" class="imagem-produto" alt="" hidden>
+                <p id="categoriaProduto" class="categoria">Categoria</p>
+                <h2 id="nomeProduto" class="nome-produto">Nome do produto</h2>
+                <p id="descricaoProduto" class="descricao">A descrição do produto aparecerá aqui.</p>
+                <div class="rodape-card">
+                    <p id="precoProduto" class="preco">R$ --,--</p>
+                    <p id="avaliacaoProduto" class="avaliacao">Nota: --</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="enunciado">
+            <h2>Atividade 1 - Renderizando um produto</h2>
+            <p>
+                Use a <strong>Fake Store API</strong> para buscar o produto correspondente ao ID informado.
+                A estrutura visual já está pronta; complete o JavaScript inicial em
+                <code>atividade1-produto.js</code>.
+            </p>
+
+            <h3>A API</h3>
+            <p>O ID informado deve ser colocado no final do endereço:</p>
+            <pre><code>https://fakestoreapi.com/products/1</code></pre>
+            <p>Abra o endereço no navegador. A resposta é um objeto com propriedades como:</p>
+            <pre><code>{
+  "id": 1,
+  "title": "Nome do produto",
+  "price": 109.95,
+  "description": "Descrição do produto",
+  "category": "men's clothing",
+  "image": "https://...",
+  "rating": { "rate": 3.9, "count": 120 }
+}</code></pre>
+
+            <h3>Elementos da página</h3>
+            <ul>
+                <li><code>#formProduto</code>: formulário enviado pelo botão ou pela tecla Enter.</li>
+                <li><code>#campoId</code>: campo para informar o ID que será pesquisado.</li>
+                <li><code>#aviso</code>: mostra o estado da busca ou uma mensagem de erro.</li>
+                <li><code>#cardProduto</code>: card que começa escondido e só deve aparecer quando a API retornar um produto.</li>
+                <li><code>#nomeProduto</code>, <code>#descricaoProduto</code> e <code>#categoriaProduto</code>: mostram os textos do produto.</li>
+                <li><code>#precoProduto</code> e <code>#avaliacaoProduto</code>: mostram o preço e a avaliação.</li>
+                <li><code>#imagemProduto</code>: recebe a imagem retornada pela API.</li>
+            </ul>
+
+            <h3>Regras</h3>
+            <ul>
+                <li>Ao enviar o formulário, busque o ID digitado na API.</li>
+                <li>Enquanto a busca acontece, mostre <code>Carregando produto...</code> em <code>#aviso</code>.</li>
+                <li>Se a API retornar um produto, preencha o card e só então mostre <code>#cardProduto</code>.</li>
+                <li>Se o produto não existir, mantenha o card escondido e mostre <code>Produto não encontrado.</code> em <code>#aviso</code>.</li>
+                <li>Preencha o card com título, categoria, descrição, preço, nota, quantidade de avaliações e imagem.</li>
+                <li>Mostre o preço com duas casas decimais e o símbolo <code>R$</code>.</li>
+                <li>Quando terminar, atualize o aviso para <code>Produto carregado!</code>.</li>
+            </ul>
+
+            <h3>Dicas</h3>
+            <ul>
+                <li>O arquivo JavaScript já seleciona os elementos e prepara o evento <code>submit</code> do formulário.</li>
+                <li>Use <code>fetch(url)</code>, transforme a resposta com <code>resposta.json()</code> e acesse cada propriedade de <code>dados</code>.</li>
+                <li>Monte a URL com template string: <code>`https://fakestoreapi.com/products/${id}`</code>.</li>
+                <li>Considere que uma resposta sem <code>dados.id</code> significa que o produto não existe.</li>
+                <li>Antes de cada nova busca, esconda o card anterior para não exibir dados desatualizados.</li>
+                <li>Para formatar o preço, experimente <code>dados.price.toFixed(2)</code>.</li>
+                <li>Para configurar a imagem, use <code>imagemProduto.src = dados.image</code> e <code>imagemProduto.alt = dados.title</code>. Depois, esconda <code>#imagemVazia</code> e mostre a imagem.</li>
+                <li>A avaliação está dentro de <code>dados.rating</code>: use <code>dados.rating.rate</code> e <code>dados.rating.count</code>.</li>
+                <li>Use <code>try</code> e <code>catch</code> para tratar falhas da conexão.</li>
+            </ul>
+
+            <h3>Checklist</h3>
+            <ul>
+                <li>O formulário busca o produto do ID informado sem recarregar a página.</li>
+                <li>Um ID existente mostra o card preenchido.</li>
+                <li>Um ID inexistente mostra uma mensagem e mantém o card escondido.</li>
+                <li>Os dados do produto aparecem nos lugares correspondentes do card.</li>
+                <li>A imagem carregada tem um texto alternativo com o nome do produto.</li>
+                <li>O preço aparece com duas casas decimais.</li>
+                <li>Uma falha na busca mostra uma mensagem e não deixa erro sem tratamento no console.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="atividade1-produto.js"></script>
+</body>
+</html>

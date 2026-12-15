@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 2 - Catálogo de produtos</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 16px;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #edf2f0;
+            color: #252b29;
+        }
+
+        .pagina {
+            width: 1120px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .titulo {
+            margin: 0 0 24px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .catalogo {
+            padding: 24px;
+            background-color: #ffffff;
+            border: 1px solid #d8e0dc;
+            border-radius: 12px;
+        }
+
+        .barra-filtros {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .campo-categoria {
+            min-width: 220px;
+            padding: 10px 12px;
+            border: 1px solid #aebdb6;
+            border-radius: 7px;
+            background-color: #ffffff;
+            color: inherit;
+            font: inherit;
+        }
+
+        .aviso {
+            min-height: 24px;
+            margin: 0 0 16px;
+            color: #56635e;
+        }
+
+        .grade-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .card-produto {
+            min-width: 0;
+            min-height: 430px;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            border: 1px solid #d8e0dc;
+            border-radius: 8px;
+            background-color: #ffffff;
+        }
+
+        .imagem-produto,
+        .imagem-vazia {
+            width: 100%;
+            height: 150px;
+            margin-bottom: 14px;
+        }
+
+        .imagem-produto {
+            object-fit: contain;
+        }
+
+        .imagem-vazia {
+            display: grid;
+            place-items: center;
+            background-color: #f0f3f1;
+            color: #68746e;
+        }
+
+        .categoria {
+            margin: 0 0 8px;
+            color: #236b55;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .nome-produto {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+            line-height: 1.35;
+        }
+
+        .descricao {
+            margin: 0 0 14px;
+            color: #56635e;
+            line-height: 1.45;
+        }
+
+        .rodape-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid #e3e8e5;
+        }
+
+        .preco {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .avaliacao {
+            margin: 0;
+            color: #56635e;
+            font-size: 0.82rem;
+            text-align: right;
+        }
+
+        .enunciado {
+            margin-top: 28px;
+            padding: 22px 24px;
+            border-top: 3px solid #236b55;
+            background-color: #ffffff;
+            line-height: 1.55;
+        }
+
+        .enunciado h2 {
+            margin: 0 0 8px;
+            font-size: 1.25rem;
+        }
+
+        .enunciado h3 {
+            margin: 18px 0 5px;
+            font-size: 1rem;
+        }
+
+        .enunciado ul {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .enunciado pre {
+            overflow-x: auto;
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 6px;
+            background-color: #f0f3f1;
+            font-size: 0.9rem;
+        }
+
+        .enunciado code {
+            padding: 1px 5px;
+            border-radius: 4px;
+            background-color: #f0f3f1;
+        }
+
+        .enunciado pre code {
+            padding: 0;
+        }
+
+        @media (max-width: 540px) {
+            .catalogo {
+                padding: 16px;
+            }
+
+            .barra-filtros {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .campo-categoria {
+                min-width: 0;
+            }
+
+            .enunciado {
+                padding: 18px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="pagina">
+        <h1 class="titulo">Catálogo de produtos</h1>
+
+        <section class="catalogo" aria-label="Catálogo da loja">
+            <div class="barra-filtros">
+                <label for="filtroCategoria">Filtrar por categoria</label>
+                <select id="filtroCategoria" class="campo-categoria">
+                    <option value="">Todas as categorias</option>
+                </select>
+            </div>
+            <p id="aviso" class="aviso" aria-live="polite">Carregando produtos...</p>
+            <section id="listaProdutos" class="grade-produtos" aria-label="Produtos"></section>
+        </section>
+
+        <!-- O template repete a estrutura do card da atividade 1. -->
+        <template id="templateCard">
+            <article class="card-produto">
+                <div class="imagem-vazia">Imagem do produto</div>
+                <img class="imagem-produto" alt="" hidden>
+                <p class="categoria">Categoria</p>
+                <h2 class="nome-produto">Nome do produto</h2>
+                <p class="descricao">Descrição do produto</p>
+                <div class="rodape-card">
+                    <p class="preco">R$ --,--</p>
+                    <p class="avaliacao">Nota: --</p>
+                </div>
+            </article>
+        </template>
+
+        <section class="enunciado">
+            <h2>Atividade 2 - Renderizando todos os produtos</h2>
+            <p>
+                Reaproveite a estrutura de card da atividade 1 para buscar e renderizar todos os produtos
+                da <strong>Fake Store API</strong>. Complete o arquivo <code>atividade2-produtos.js</code>.
+            </p>
+
+            <h3>A API</h3>
+            <p>Este endereço retorna uma lista de produtos:</p>
+            <pre><code>https://fakestoreapi.com/products</code></pre>
+
+            <h3>Elementos da página</h3>
+            <ul>
+                <li><code>#listaProdutos</code>: recipiente onde os cards serão adicionados.</li>
+                <li><code>#templateCard</code>: modelo de card com as mesmas classes da atividade 1.</li>
+                <li><code>#aviso</code>: mostra o estado da busca e eventuais erros.</li>
+                <li><code>#filtroCategoria</code>: select preparado para o desafio extra.</li>
+            </ul>
+
+            <h3>Regras</h3>
+            <ul>
+                <li>Busque todos os produtos quando a página carregar.</li>
+                <li>Crie um card para cada produto e preencha imagem, categoria, título, descrição, preço e avaliação.</li>
+                <li>Use <code>templateCard.content.cloneNode(true)</code> para criar cada card a partir do esqueleto.</li>
+                <li>Mostre uma mensagem enquanto os produtos são carregados e outra se ocorrer um erro.</li>
+                <li>Formate o preço com duas casas decimais e mostre a nota junto da quantidade de avaliações.</li>
+            </ul>
+
+            <h3>Desafio extra - Filtro por categoria</h3>
+            <ul>
+                <li>Preencha o <code>&lt;select&gt;</code> com as categorias disponíveis nos produtos, sem repetir opções.</li>
+                <li>Quando a categoria selecionada mudar, mostre somente os produtos daquela categoria.</li>
+                <li>Quando a opção "Todas as categorias" estiver selecionada, mostre todos os produtos.</li>
+                <li>Dica: escute o evento <code>change</code> do select e filtre o array com <code>filter()</code>.</li>
+            </ul>
+
+            <h3>Checklist</h3>
+            <ul>
+                <li>A página renderiza todos os produtos sem recarregar.</li>
+                <li>Todos os cards usam a estrutura visual fornecida no template.</li>
+                <li>O filtro extra mostra os produtos da categoria selecionada e permite voltar a todos.</li>
+                <li>Falhas de rede são informadas no aviso.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="atividade2-produtos.js"></script>
+</body>
+</html>
