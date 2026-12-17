@@ -7,7 +7,7 @@
 //objeto que será enviado no corpo da requisição
 const novoUsuario = {
     "id": 1,
-    "name": "Leanne Graham",
+    "name": "Cleitinho Lima",
     "username": "Bret",
     "email": "Sincere@april.biz",
     "address": {

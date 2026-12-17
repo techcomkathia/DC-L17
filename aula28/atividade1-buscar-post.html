@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 1 - Buscar post</title>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 16px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #edf2f0;
+            color: #252b29;
+        }
+
+        .pagina {
+            width: 760px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .titulo {
+            margin: 0 0 6px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .subtitulo {
+            margin: 0 0 24px;
+            text-align: center;
+            color: #56635e;
+        }
+
+        .painel {
+            display: grid;
+            gap: 16px;
+            padding: 24px;
+            background-color: #ffffff;
+            border: 1px solid #d8e0dc;
+            border-radius: 12px;
+        }
+
+        /* ===== FORMULÁRIO ===== */
+        .formulario-linha {
+            display: flex;
+            gap: 10px;
+        }
+
+        .campo {
+            width: 100%;
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1px solid #aebdb6;
+            border-radius: 7px;
+            background-color: #ffffff;
+            color: inherit;
+            font: inherit;
+        }
+
+        .campo:focus {
+            outline: 2px solid #236b55;
+            outline-offset: 2px;
+        }
+
+        .botao {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 7px;
+            background-color: #236b55;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .botao:hover {
+            background-color: #194f3e;
+        }
+
+        .botao:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ===== PAINEL DE STATUS ===== */
+        .painel-status {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border: 1px solid #d8e0dc;
+            border-radius: 8px;
+            background-color: #f6f8f7;
+        }
+
+        .codigo-status {
+            min-width: 60px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background-color: #dfe5e2;
+            color: #3d4744;
+            font-family: Consolas, 'Courier New', monospace;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .mensagem-status {
+            margin: 0;
+        }
+
+        .painel-status.carregando {
+            background-color: #fff8e6;
+            border-color: #f0d58c;
+        }
+
+        .painel-status.carregando .codigo-status {
+            background-color: #f0d58c;
+            color: #5c4500;
+        }
+
+        .painel-status.sucesso {
+            background-color: #e8f5ee;
+            border-color: #9fd3b6;
+        }
+
+        .painel-status.sucesso .codigo-status {
+            background-color: #236b55;
+            color: #ffffff;
+        }
+
+        .painel-status.erro {
+            background-color: #fdeceb;
+            border-color: #efb1ad;
+        }
+
+        .painel-status.erro .codigo-status {
+            background-color: #b3261e;
+            color: #ffffff;
+        }
+
+        /* ===== CARD DO POST ===== */
+        .card-post {
+            padding: 20px;
+            border: 1px solid #d8e0dc;
+            border-left: 5px solid #236b55;
+            border-radius: 8px;
+        }
+
+        .etiqueta {
+            margin: 0 0 8px;
+            color: #236b55;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .titulo-post {
+            margin: 0 0 10px;
+            font-size: 1.25rem;
+            line-height: 1.35;
+        }
+
+        .texto-post {
+            margin: 0 0 14px;
+            color: #56635e;
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+
+        .rodape-post {
+            margin: 0;
+            padding-top: 12px;
+            border-top: 1px solid #e3e8e5;
+            color: #68746e;
+            font-size: 0.9rem;
+        }
+
+        /* ===== ENUNCIADO ===== */
+        .enunciado {
+            margin-top: 28px;
+            padding: 22px 24px;
+            border-top: 3px solid #236b55;
+            background-color: #ffffff;
+            line-height: 1.55;
+        }
+
+        .enunciado h2 {
+            margin: 0 0 8px;
+            font-size: 1.25rem;
+        }
+
+        .enunciado h3 {
+            margin: 18px 0 5px;
+            font-size: 1rem;
+        }
+
+        .enunciado ul {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .enunciado pre {
+            overflow-x: auto;
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 6px;
+            background-color: #f0f3f1;
+            font-size: 0.9rem;
+        }
+
+        .enunciado code {
+            padding: 1px 5px;
+            border-radius: 4px;
+            background-color: #f0f3f1;
+        }
+
+        .enunciado pre code {
+            padding: 0;
+        }
+
+        .enunciado table {
+            width: 100%;
+            margin: 8px 0;
+            border-collapse: collapse;
+        }
+
+        .enunciado th,
+        .enunciado td {
+            padding: 8px 10px;
+            border: 1px solid #d8e0dc;
+            text-align: left;
+        }
+
+        .enunciado th {
+            background-color: #f0f3f1;
+        }
+
+        @media (max-width: 480px) {
+            .painel {
+                padding: 16px;
+            }
+
+            .formulario-linha {
+                flex-direction: column;
+            }
+
+            .enunciado {
+                padding: 18px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="pagina">
+        <h1 class="titulo">Buscar post</h1>
+        <p class="subtitulo">CRUD - parte 1: <strong>R</strong>ead (ler) com o método GET</p>
+
+        <section class="painel" aria-label="Busca de post">
+            <form id="formBusca" class="formulario-linha">
+                <label for="campoId" class="sr-only">ID do post</label>
+                <input id="campoId" class="campo" type="number" min="1" step="1" required placeholder="Digite o ID do post (ex.: 1, 50, 150)">
+                <button id="botaoBuscar" class="botao" type="submit">Buscar</button>
+            </form>
+
+            <!-- Painel que mostra o resultado da requisição -->
+            <div id="painelStatus" class="painel-status" aria-live="polite">
+                <span id="codigoStatus" class="codigo-status">---</span>
+                <p id="mensagemStatus" class="mensagem-status">Nenhuma requisição feita ainda.</p>
+            </div>
+
+            <!-- Card do post: começa escondido (hidden) -->
+            <article id="cardPost" class="card-post" hidden>
+                <p id="autorPost" class="etiqueta">Autor: usuário --</p>
+                <h2 id="tituloPost" class="titulo-post">Título do post</h2>
+                <p id="textoPost" class="texto-post">O texto do post aparecerá aqui.</p>
+                <p id="idPost" class="rodape-post">Post nº --</p>
+            </article>
+        </section>
+
+        <section class="enunciado">
+            <h2>Atividade 1 - Buscando um post e tratando o status</h2>
+            <p>
+                Use a <strong>JSONPlaceholder</strong> para buscar o post do ID informado.
+                Desta vez, além de mostrar os dados, você vai <strong>ler o status code</strong> da resposta
+                e decidir o que mostrar na tela. Complete o arquivo <code>atividade1-buscar-post.js</code>.
+            </p>
+
+            <h3>A API</h3>
+            <pre><code>GET https://jsonplaceholder.typicode.com/posts/1</code></pre>
+            <p>A API tem posts de 1 a 100. A resposta é um objeto assim:</p>
+            <pre><code>{
+  "userId": 1,
+  "id": 1,
+  "title": "Título do post",
+  "body": "Texto do post"
+}</code></pre>
+
+            <h3>Status code desta atividade</h3>
+            <table>
+                <tr><th>Código</th><th>Significado</th><th>O que mostrar</th></tr>
+                <tr><td><code>200</code></td><td>OK: o post existe</td><td>Card preenchido + <code>Post encontrado!</code></td></tr>
+                <tr><td><code>404</code></td><td>Not Found: o post não existe</td><td>Card escondido + <code>Post não encontrado.</code></td></tr>
+                <tr><td>outro</td><td>Algo diferente aconteceu</td><td><code>Erro inesperado.</code></td></tr>
+                <tr><td>(sem código)</td><td>A requisição nem chegou na API</td><td><code>Sem conexão com a API.</code> (no <code>catch</code>)</td></tr>
+            </table>
+
+            <h3>Elementos da página</h3>
+            <ul>
+                <li><code>#formBusca</code> e <code>#campoId</code>: formulário e campo do ID.</li>
+                <li><code>#botaoBuscar</code>: botão de busca (desative enquanto a requisição acontece).</li>
+                <li><code>#painelStatus</code>: caixa que muda de cor conforme o resultado.</li>
+                <li><code>#codigoStatus</code>: mostra o número do status (ex.: <code>200</code>).</li>
+                <li><code>#mensagemStatus</code>: mostra a mensagem para o usuário.</li>
+                <li><code>#cardPost</code>: card que começa escondido.</li>
+                <li><code>#autorPost</code>, <code>#tituloPost</code>, <code>#textoPost</code> e <code>#idPost</code>: dados do post.</li>
+            </ul>
+
+            <h3>Cores do painel de status (CSS pronto)</h3>
+            <p>Troque a classe do painel para mudar a cor:</p>
+            <pre><code>painelStatus.className = 'painel-status carregando' // amarelo
+painelStatus.className = 'painel-status sucesso'    // verde
+painelStatus.className = 'painel-status erro'       // vermelho</code></pre>
+
+            <h3>Regras</h3>
+            <ul>
+                <li>Ao enviar o formulário, esconda o card anterior e coloque o painel em <code>carregando</code> com a mensagem <code>Buscando post...</code>.</li>
+                <li>Desative o botão durante a busca e ative de novo no final.</li>
+                <li>Guarde o status com <code>resposta.status</code> e mostre o número em <code>#codigoStatus</code>.</li>
+                <li>Use <code>if / else if / else</code> para decidir o que fazer com cada status da tabela acima.</li>
+                <li>No status <code>200</code>, preencha o card (autor, título, texto e número do post) e mostre-o.</li>
+                <li>Se der erro de conexão, mostre <code>---</code> no código e <code>Sem conexão com a API.</code></li>
+            </ul>
+
+            <h3>Dicas</h3>
+            <ul>
+                <li>O <code>fetch</code> <strong>não</strong> cai no <code>catch</code> quando a API responde 404. Ele só cai no <code>catch</code> quando não consegue falar com a API. Por isso é preciso conferir o status.</li>
+                <li>Para mostrar o card: <code>cardPost.hidden = false</code>. Para esconder: <code>cardPost.hidden = true</code>.</li>
+                <li>Para desativar o botão: <code>botaoBuscar.disabled = true</code>.</li>
+                <li>Teste com os IDs <code>1</code> (existe), <code>100</code> (último) e <code>150</code> (não existe).</li>
+                <li>Para testar sem internet: no DevTools, aba <em>Network</em>, escolha <em>Offline</em>.</li>
+            </ul>
+
+            <h3>Checklist</h3>
+            <ul>
+                <li>A busca acontece sem recarregar a página.</li>
+                <li>Durante a busca, o painel fica amarelo e o botão fica desativado.</li>
+                <li>Um ID existente mostra o painel verde com <code>200</code> e o card preenchido.</li>
+                <li>Um ID inexistente mostra o painel vermelho com <code>404</code> e o card escondido.</li>
+                <li>Sem internet, aparece <code>Sem conexão com a API.</code> e nenhum erro sem tratamento no console.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="atividade1-buscar-post.js"></script>
+</body>
+</html>
