@@ -54,15 +54,18 @@ async function listarPosts(id) {
                 <h3 class="titulo-post">${post.title}</h3>
                 <p class="texto-post">${post.body}</p>`
 
-                // const divAcoes = document.createElement('div')
-                // divAcoes.classList.add('acoes-card')
-                // const botaoEditar = document.createElement('button')
-                // botaoEditar.innerHTML = 'Salavar Edicao'
-                // botaoEditar.classList.add('botao botao-pequeno botao-secundario botao-editar')
-                // divAcoes.appendChild(botaoEditar)
-                // publicacao.appendChild(divAcoes)
+                const divAcoes = document.createElement('div')
+                divAcoes.classList.add('acoes-card')
+                const botaoEditar = document.createElement('button')
+                botaoEditar.innerHTML = 'Salavar Edição'
+                botaoEditar.classList.add('botao', 'botao-pequeno', 'botao-secundario', 'botao-editar')
+                divAcoes.appendChild(botaoEditar)
+                publicacao.appendChild(divAcoes)
+                
+                //adiciona a função que edita e salva o post
+                botaoEditar.onclick= ()=> funcaoTeste(post)
 
-                // // para a invocação da função editar ou excluir será passado o id do post para a requisição na api
+                // para a invocação da função editar ou excluir será passado o id do post para a requisição na api
 
                 listaPosts.appendChild(publicacao)
             })
@@ -81,9 +84,9 @@ async function listarPosts(id) {
     }
 }
 
-function funcaoTeste(){
+function funcaoTeste(item){
     alert('Função de teste invocada')
-    abrirEdicao(1, 'Título de teste', 'Texto de teste')
+    abrirEdicao(item.id, item.title, item.body)
 }
 
 
