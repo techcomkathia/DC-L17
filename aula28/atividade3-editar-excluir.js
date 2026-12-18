@@ -27,6 +27,64 @@ const urlBase = 'https://jsonplaceholder.typicode.com/posts'
 
 
 // ===== 3. LISTAR POSTS (GET) =====
+async function listarPosts(id) {
+    try {
+        const resposta = await fetch(`${urlBase}?userId=${id}`)
+        const status = resposta.status
+        const posts = await resposta.json()
+
+        if (status === 200) {
+            // console.log('Posts recebidos com sucesso')
+            // console.log('Status:', status)
+            // console.log('Resposta da API:', posts)
+
+            if (posts.length === 0) {
+                mensagemStatus.textContent = 'Nenhum post encontrado'
+                contadorPosts.textContent = posts.length
+                codigoStatus.textContent = status
+                return
+            }
+
+            posts.forEach((post, index) => {
+                const publicacao = document.createElement('article')
+                publicacao.classList.add('card-post')
+
+                publicacao.innerHTML = `
+                <p class="etiqueta">Post nº ${post.id}</p>
+                <h3 class="titulo-post">${post.title}</h3>
+                <p class="texto-post">${post.body}</p>`
+
+                // const divAcoes = document.createElement('div')
+                // divAcoes.classList.add('acoes-card')
+                // const botaoEditar = document.createElement('button')
+                // botaoEditar.innerHTML = 'Salavar Edicao'
+                // botaoEditar.classList.add('botao botao-pequeno botao-secundario botao-editar')
+                // divAcoes.appendChild(botaoEditar)
+                // publicacao.appendChild(divAcoes)
+
+                // // para a invocação da função editar ou excluir será passado o id do post para a requisição na api
+
+                listaPosts.appendChild(publicacao)
+            })
+
+        }
+        else{
+            mensagemStatus.textContent = 'Erro ao receber os posts'
+            contadorPosts.textContent = 0
+            codigoStatus.textContent = status
+        }
+    }
+    catch (erro) {
+        mensagemStatus.textContent = 'Erro na requisição'
+        contadorPosts.textContent = 0
+        codigoStatus.textContent = 'Erro'
+    }
+}
+
+function funcaoTeste(){
+    alert('Função de teste invocada')
+    abrirEdicao(1, 'Título de teste', 'Texto de teste')
+}
 
 
 // ===== 4. CRIAR O CARD DE UM POST =====
@@ -34,12 +92,29 @@ const urlBase = 'https://jsonplaceholder.typicode.com/posts'
 
 
 // ===== 5. ABRIR E FECHAR A EDIÇÃO =====
-
+function abrirEdicao(id, titulo, texto) {
+    formEdicao.hidden = false
+    //cada um dos campos vai receber o conteúdo do post que será editado como um value pré definido. 
+    // adicione todos os campos do formulário de edição com os valores do post que será editado
+    campoTitulo.value = titulo
+    campoTexto.value = texto
+    campoIdEdicao.value = id
+}
 
 // ===== 6. SALVAR A EDIÇÃO (PUT) =====
+function salvarEdicao(objPost) {
+    // faça a requisição na api 
+    
+}
 
 
 // ===== 7. EXCLUIR UM POST (DELETE) =====
 
 
 // ===== 8. EVENTOS E INÍCIO =====
+
+
+
+listarPosts(1) // listar os posts do usuário 1 ao carregar a página
+
+
